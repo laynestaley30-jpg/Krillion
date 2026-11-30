@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Krillion — dive for the rare answer</title>
+<style>
+:root{--valley:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20400%20800%27%20preserveAspectRatio%3D%27none%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27w%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20stop-color%3D%27%232a9fc9%27/%3E%3Cstop%20offset%3D%27.55%27%20stop-color%3D%27%230b4d7a%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23031426%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20fill%3D%27url%28%23w%29%27%20d%3D%27M0%200H400V800H0Z%27/%3E%3Cpath%20fill%3D%27%2317668c%27%20opacity%3D%27.65%27%20d%3D%27M0%20190L45%20230%2070%20320%20120%20390%20140%20500%20185%20590%20215%20590%20265%20470%20290%20360%20340%20300%20360%20220%20400%20170V800H0Z%27/%3E%3Cpath%20fill%3D%27%230c456a%27%20d%3D%27M0%20300L40%20330%2055%20420%20100%20480%20105%20580%20160%20690%20200%20710%20250%20670%20290%20560%20335%20500%20345%20400%20400%20330V800H0Z%27/%3E%3Cpath%20fill%3D%27%23062640%27%20d%3D%27M0%20430L35%20470%2030%20560%2080%20620%2090%20710%20150%20765%20220%20775%20300%20735%20320%20650%20370%20600%20365%20520%20400%20480V800H0Z%27/%3E%3Cpath%20fill%3D%27%23031222%27%20d%3D%27M0%20740Q70%20710%20130%20765T270%20770Q330%20730%20400%20750V800H0Z%27/%3E%3C/svg%3E");--bg:#dff4ff;--bg2:#6fc3e6;--fg:#06324a;--mut:#3d6c85;--card:rgba(255,255,255,.7);--line:rgba(6,50,74,.2);--acc:#0a84c6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root:root{--bg:#04121f;--bg2:#0b4a73;--fg:#e8f7ff;--mut:#a9d0e4;--card:rgba(8,36,60,.72);--line:rgba(130,220,255,.22);--acc:#3fd8ff}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100%;font:16px/1.45 ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif;color:var(--fg);background:#031426}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:var(--valley) center/100% 100%}
+main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:16px}
+section{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 40px rgba(0,30,60,.25)}
+.ct{text-align:center}
+h1{font-size:3.2rem;margin:0;letter-spacing:-1.5px;background:linear-gradient(90deg,var(--acc),#7dffc4);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px var(--acc))}
+h2{font-size:1.6rem;line-height:1.2;margin:6px 0 14px}
+p{margin:8px 0}
+.m{color:var(--mut);font-size:.9rem}
+.b{font:inherit;font-weight:800;border:0;border-radius:14px;padding:13px 22px;margin:4px;color:#032033;background:linear-gradient(135deg,#7dffc4,var(--acc));cursor:pointer;box-shadow:0 0 22px rgba(63,216,255,.4);transition:transform .15s}
+.b:active{transform:scale(.95)}
+.g{background:transparent;color:var(--fg);border:1px solid var(--line);box-shadow:none}
+.row{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.rail,.tb{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:10px 0}
+.rail i,.tb i{display:block;height:100%;width:0;background:var(--acc);box-shadow:0 0 12px var(--acc);transition:width .9s}
+.tb i{transition:none}
+#ask{display:flex;gap:8px}
+input{flex:1;min-width:0;font:inherit;font-size:18px;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--fg);outline:0}
+input:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(63,216,255,.3)}
+#ask .b{margin:0}
+#rv{animation:pop .35s}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.bd{display:inline-block;padding:6px 14px;border-radius:99px;font-weight:800;color:#06222f;background:var(--t);box-shadow:0 0 26px var(--t)}
+.top{background:linear-gradient(90deg,#ffb347,#ff6b88,#b18cff,#38d6ff,#ffb347);background-size:300%;animation:sh 3s linear infinite}
+@keyframes sh{to{background-position:300%}}
+.pt{font-size:3.2rem;font-weight:900;line-height:1.1;color:var(--t);text-shadow:0 0 24px var(--t)}
+.ch{display:inline-block;margin:3px;padding:4px 10px;border-radius:99px;font-size:.8rem;font-weight:700;color:#06222f;background:var(--t)}
+.big{font-size:3.4rem;font-weight:900;color:var(--acc);text-shadow:0 0 28px var(--acc)}
+.em{font-size:1.6rem;letter-spacing:4px}
+pre{white-space:pre-wrap;font:inherit;background:var(--line);border-radius:12px;padding:10px;user-select:all}
+#dim{position:fixed;inset:0;pointer-events:none;z-index:0}
+#dim{background:#000;opacity:0;transition:opacity 1.2s}
+@media(prefers-reduced-motion:reduce){.top{animation:none}}
+.dive{position:relative;height:190px;overflow:hidden;border-radius:14px;margin-top:10px}
+.dive .v{position:absolute;left:0;top:0;width:100%;height:520px;background:var(--valley) center/100% 100%;transition:transform 1.8s ease-in-out}
+.dive .s{position:absolute;left:calc(50% - 42px);top:8px;width:84px;transition:transform 1.8s ease-in-out}
+.dive svg,.logo svg{display:block;width:100%}
+.logo{width:120px;margin:auto}
+@media(prefers-reduced-motion:reduce){.dive *{transition:none!important}}
+</style></head><body>
+<div id="dim"></div>
+<main>
+<section id="home">
+ <div class="c ct"><div class="logo"><svg viewBox="0 0 120 70" aria-label="submarine"><path d="M52 24V8h20v6h-12v10Z" fill="#e0a21b"/><path d="M14 44L2 30v32Z" fill="#e0a21b"/><ellipse cx="64" cy="45" rx="52" ry="22" fill="#ffc933"/><g fill="#bdf3ff" stroke="#8a5a00" stroke-width="3"><circle cx="44" cy="45" r="7"/><circle cx="66" cy="45" r="7"/><circle cx="88" cy="45" r="7"/></g></svg></div><h1>Krillion</h1>
+  <p class="m">The rarer your right answer, the deeper you dive.</p>
+  <p>7 prompts, 20 seconds each. Every right answer scores, but obvious ones barely count. Find the one-in-a-krillion catch to reach <b>7,000 m</b>.</p>
+  <button class="b" id="d">Daily Dive</button><button class="b g" id="u">Unlimited</button>
+  <p class="m" id="best"></p></div>
+ <div class="c ct" id="lg"></div>
+</section>
+<section id="play" hidden>
+ <div class="c"><div class="row"><span id="n"></span><b id="dp"></b><span id="tm"></span></div><div class="dive"><div class="v" id="v"></div><div class="s" id="s"><svg viewBox="0 0 120 70" aria-label="submarine"><path d="M52 24V8h20v6h-12v10Z" fill="#e0a21b"/><path d="M14 44L2 30v32Z" fill="#e0a21b"/><ellipse cx="64" cy="45" rx="52" ry="22" fill="#ffc933"/><g fill="#bdf3ff" stroke="#8a5a00" stroke-width="3"><circle cx="44" cy="45" r="7"/><circle cx="66" cy="45" r="7"/><circle cx="88" cy="45" r="7"/></g></svg></div></div></div>
+ <div class="c"><h2 id="q"></h2><div class="tb"><i id="bar"></i></div>
+  <div id="ask"><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer…"><button class="b" id="go">Dive</button></div>
+  <div id="rv" hidden class="ct"><span class="bd" id="bd"></span><div class="pt" id="pt"></div><p id="ex"></p><p class="m" id="dc"></p><button class="b" id="nx"></button></div></div>
+</section>
+<section id="end" hidden>
+ <div class="c ct"><div class="m">You reached</div><div class="big" id="ed"></div><h2 id="rk"></h2><div class="em" id="em"></div><pre id="sh"></pre><p class="m" id="bs"></p>
+  <button class="b" id="cp"></button><button class="b g" id="ag">Dive again</button><button class="b g" id="hm">Home</button></div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s),T=20;
+const TR=[['Sunlit','#f5c84b',5,'🟨'],['Twilight','#34d399',15,'🟩'],['Midnight','#4aa8ff',30,'🟦'],['Abyss','#b18cff',50,'🟪'],['Trench','#ff6b88',75,'🟥'],['One in a Krillion','#ffb347',100,'🌟']];
+const RK=['Surface Drifter','Plankton','Krill Scout','Deep Diver','Abyss Walker','Trench Legend'],RT=[0,1000,2000,3500,5000,6500];
+const tier=p=>p>=25?0:p>=12?1:p>=6?2:p>=2.5?3:p>=1?4:5;
+const norm=s=>s.normalize('NFD').replace(/\+/g,'plus').replace(/#/g,'sharp').replace(/-$/,'minus').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,'').split(' ').filter(w=>w&&!/^(the|a|an|of|ocean|sea)$/.test(w)).join('').replace(/s$/,'');
+const D=[
+["Name a country in South America","Brazil 38;Argentina 25;Peru 8;Chile 8;Colombia 7;Venezuela 4;Ecuador 3;Bolivia 2.5;Uruguay 1.8;Paraguay 1.2;Guyana 0.5;Suriname 0.3"],
+["Name a moon in our solar system","Moon/Luna 30;Titan 17;Europa 14;Io 9;Ganymede 8;Callisto 6;Phobos 4;Triton 3.5;Enceladus 3;Deimos 1.5;Charon 1.2;Mimas 0.5;Miranda 0.4;Oberon 0.3;Titania 0.3;Iapetus 0.3;Rhea 0.3;Dione 0.2"],
+["Name a Greek god or goddess","Zeus 22;Athena 14;Poseidon 12;Apollo 12;Aphrodite 8;Hades 8;Ares 4;Hermes 4;Artemis 4;Hera 3;Demeter 1.8;Dionysus 1.6;Hephaestus 1.2;Persephone 0.8;Hestia 0.5;Pan 0.4;Nike 0.4;Eris 0.3;Hecate 0.2;Nemesis 0.2"],
+["Name an element that’s a gas at room temperature","Oxygen 25;Hydrogen 24;Nitrogen 18;Helium 12;Neon 6;Argon 5;Chlorine 4;Fluorine 2.5;Krypton 1.5;Xenon 1.2;Radon 0.5"],
+["Name a pasta shape","Spaghetti 26;Penne 16;Macaroni/Elbow 8;Fettuccine 7;Fusilli 7;Rigatoni 6;Linguine 5;Farfalle/Bowtie 5;Lasagna/Lasagne 4;Tagliatelle 3;Ravioli 3;Tortellini 2.5;Orzo 1.5;Ziti 1.2;Conchiglie/Shells 1.2;Orecchiette 1;Rotini 1;Pappardelle 0.9;Capellini/Angel hair 0.8;Bucatini 0.7;Cannelloni 0.6;Cavatappi 0.5"],
+["Name a bone in the human body","Femur 20;Skull/Cranium 15;Tibia 9;Humerus 8;Rib 8;Pelvis/Hip 6;Spine/Vertebra 6;Clavicle/Collarbone 5;Scapula/Shoulder blade 3.5;Radius 3;Ulna 3;Fibula 2.5;Sternum/Breastbone 2;Patella/Kneecap 2.2;Mandible/Jawbone 1.5;Coccyx/Tailbone 1.2;Sacrum 1;Talus 0.4;Stapes 0.3;Hyoid 0.2"],
+["Name a type of cloud","Cumulus 28;Cirrus 20;Stratus 16;Cumulonimbus 12;Nimbus 6;Nimbostratus 3;Altocumulus 3;Stratocumulus 2.5;Altostratus 1.8;Cirrostratus 1.2;Cirrocumulus 1;Lenticular 0.7;Contrail 0.5;Mammatus 0.4;Anvil 0.3;Noctilucent 0.2"],
+["Name a deep-sea creature","Anglerfish/Angler fish 28;Giant squid/Squid 15;Octopus 6;Colossal squid 4;Goblin shark 4;Jellyfish 4;Vampire squid 3.5;Viperfish 3;Gulper eel 2.5;Dumbo octopus 2;Sperm whale 2;Fangtooth 1.5;Oarfish 1.5;Frilled shark 1.2;Barreleye 1;Hatchetfish 0.8;Lanternfish 0.8;Tube worm 0.7;Yeti crab 0.6"],
+["Name a Shakespeare play","Hamlet 27;Romeo and Juliet/Romeo 24;Macbeth 18;Othello 6;King Lear/Lear 6;A Midsummer Night’s Dream/Midsummer 5;The Tempest 5;Julius Caesar 3.5;Twelfth Night 2.5;Much Ado About Nothing/Much Ado 2.5;The Merchant of Venice/Merchant of Venice 2;As You Like It 1.5;Richard III 1.2;Henry V 1;Coriolanus 0.4;Titus Andronicus 0.4;Cymbeline 0.2;Pericles 0.1;Timon of Athens 0.1"],
+["Name a capital city starting with B","Berlin 20;Bangkok 14;Beijing 14;Brussels 8;Bogota 6;Buenos Aires 6;Brasilia 5;Budapest 5;Bucharest 4;Baghdad 3;Bern/Berne 3;Belgrade 2.5;Beirut 2.5;Bratislava 1.5;Baku 1.2;Bamako 0.5;Banjul 0.3;Bishkek 0.3;Brazzaville 0.3;Bridgetown 0.2;Belmopan 0.15;Bujumbura 0.15"],
+["Name a dinosaur","Tyrannosaurus rex/Tyrannosaurus/T. rex/Trex 30;Triceratops 17;Velociraptor/Raptor 14;Stegosaurus 9;Brachiosaurus 5;Diplodocus 4;Spinosaurus 3.5;Ankylosaurus 3;Allosaurus 2.5;Apatosaurus/Brontosaurus 2;Iguanodon 1;Dilophosaurus 1;Parasaurolophus 1;Gallimimus 0.6;Pachycephalosaurus 0.5;Carnotaurus 0.5;Compsognathus 0.4;Utahraptor 0.3;Microraptor 0.3;Therizinosaurus 0.2"],
+["Name an ocean or sea","Pacific Ocean 22;Atlantic Ocean 20;Mediterranean Sea 10;Indian Ocean 10;Caribbean Sea 6;Arctic Ocean 6;Red Sea 4;Black Sea 4;Dead Sea 3;North Sea 3;Southern Ocean 2.5;Baltic Sea 2.5;Arabian Sea 1.5;Aegean Sea 1.5;Adriatic Sea 1;Coral Sea 1;Bering Sea 1;Sargasso Sea 0.8;Caspian Sea 0.7;Sea of Japan 0.6;Yellow Sea 0.5;Barents Sea 0.4;Tasman Sea 0.4;Weddell Sea 0.3;Ross Sea 0.2"],
+["Name a planet in our solar system","Mars 24;Jupiter 20;Saturn 17;Venus 10;Earth 8;Mercury 6;Neptune 6;Uranus 5;Pluto 2"],
+["Name a musical instrument","Guitar 26;Piano 24;Drums 12;Violin 10;Flute 6;Trumpet 5;Saxophone 4;Cello 3;Clarinet 2.5;Harp 2;Ukulele 1.5;Trombone 1.5;Banjo 1.2;Oboe 0.8;Bassoon 0.6;Tuba 0.6;Accordion 0.5;Xylophone 0.5;Theremin 0.2;Didgeridoo 0.2;Sitar 0.2"],
+["Name a fruit","Apple 30;Banana 20;Orange 12;Strawberry 8;Grape 6;Mango 4;Pineapple 4;Watermelon 3.5;Peach 3;Pear 2.5;Cherry 2.5;Blueberry 2;Kiwi 1.5;Lemon 1.5;Papaya 0.7;Pomegranate 0.6;Lychee 0.4;Guava 0.4;Dragonfruit/Dragon fruit 0.4;Persimmon 0.2;Durian 0.2;Rambutan 0.1;Starfruit/Star fruit 0.1"],
+["Name a board game","Monopoly 25;Chess 18;Scrabble 8;Clue/Cluedo 7;Risk 6;Checkers 5;Catan 4;Sorry 3;Connect Four/Connect 4 3;Candy Land 3;Battleship 3;Life/Game of Life 2.5;Pictionary 2;Backgammon 1.5;Go 1.2;Mancala 1;Jenga 1;Ticket to Ride 1;Stratego 0.4;Carcassonne 0.5;Pandemic 0.5;Twister 0.3;Azul 0.2;Terraforming Mars 0.1"],
+["Name an Olympic sport","Swimming 18;Gymnastics 14;Track/Running/Athletics 14;Basketball 8;Soccer/Football 6;Tennis 5;Diving 4;Volleyball 4;Boxing 3.5;Cycling 3;Archery 3;Rowing 2;Judo 1.8;Fencing 1.8;Weightlifting 1.5;Wrestling 1.5;Skiing 1.5;Golf 1;Surfing 1;Badminton 1;Table tennis 1;Triathlon 0.8;Curling 0.8;Equestrian 0.5;Sailing 0.5;Biathlon 0.4;Handball 0.4;Luge 0.3;Bobsled 0.3;Skeleton 0.2;Modern pentathlon 0.2"],
+["Name a dog breed","Labrador/Lab/Labrador retriever 20;Golden retriever 18;German shepherd 12;Poodle 8;Bulldog 7;Beagle 6;Chihuahua 5;Husky/Siberian husky 4;Rottweiler 3;Pug 3;Dachshund 2.5;Corgi 2;Dalmatian 1.5;Boxer 1.2;Great Dane 1;Shih tzu 1;Border collie 0.8;Doberman 0.8;Pomeranian 0.7;Akita 0.4;Samoyed 0.4;Basenji 0.2;Whippet 0.2;Xoloitzcuintli 0.05"],
+["Name a metal","Gold 20;Iron 18;Silver 14;Copper 10;Aluminum/Aluminium 8;Zinc 4;Lead 4;Tin 3;Titanium 3;Mercury 2.5;Nickel 2;Platinum 2;Lithium 1.5;Sodium 1.2;Magnesium 1;Tungsten 1;Uranium 0.8;Cobalt 0.6;Chromium 0.5;Potassium 0.5;Calcium 0.4;Palladium 0.2;Bismuth 0.2;Gallium 0.15;Rhodium 0.1;Iridium 0.1;Osmium 0.1"],
+["Name a famous painter","Leonardo da Vinci/Da Vinci/Leonardo 18;Picasso 16;Van Gogh/Vincent van Gogh 15;Monet 8;Michelangelo 6;Rembrandt 5;Dali 4;Frida Kahlo/Kahlo 3.5;Andy Warhol/Warhol 3;Matisse 2.5;Munch 2;Raphael 1.5;Jackson Pollock/Pollock 1.5;Cezanne 1.2;Renoir 1.2;Vermeer 1;Klimt 1;Degas 0.8;Magritte 0.7;Hokusai 0.5;Caravaggio 0.5;Basquiat 0.4;Kandinsky 0.3;Mondrian 0.3;Bosch 0.2;Gentileschi 0.05"],
+["Name a herb or spice","Cinnamon 14;Basil 12;Black pepper/Pepper 12;Oregano 9;Parsley 7;Cumin 6;Paprika 6;Thyme 5;Rosemary 5;Ginger 4;Nutmeg 4;Cilantro/Coriander 4;Turmeric 3;Mint 3;Sage 2.5;Dill 2;Clove 1.5;Cayenne 1.5;Chili powder 1.2;Saffron 1.2;Cardamom 1;Vanilla 1;Bay leaf 0.8;Tarragon 0.6;Allspice 0.6;Fennel 0.5;Star anise 0.4;Sumac 0.3;Fenugreek 0.3;Asafoetida 0.05"],
+["Name a currency","Dollar 30;Euro 25;Pound 12;Yen 10;Peso 5;Rupee 3;Yuan 3;Franc 2.5;Won 1.5;Bitcoin 1.5;Ruble 1.2;Krona/Krone 1;Lira 0.8;Real 0.8;Rand 0.7;Dinar 0.5;Baht 0.4;Shekel 0.3;Dirham 0.3;Zloty 0.2;Forint 0.2;Kwacha 0.05"],
+["Name a famous mountain","Everest/Mount Everest 38;Kilimanjaro/Mount Kilimanjaro 8;K2 6;Fuji/Mount Fuji 5;Denali/McKinley 4;Matterhorn 4;Mont Blanc 3.5;Rainier/Mount Rainier 2;Olympus/Mount Olympus 2;Mount St. Helens/St. Helens/Helens 2;Vesuvius/Mount Vesuvius 1.5;Aconcagua 1;Elbrus 0.8;Etna/Mount Etna 0.8;Annapurna 0.5;Eiger 0.5;Table Mountain 0.5;Mount Whitney/Whitney 0.5;Kangchenjunga 0.4;Lhotse 0.4;Mauna Kea 0.4;Cho Oyu 0.2;Mount Kosciuszko/Kosciuszko 0.1"],
+["Name a Greek letter","Alpha 25;Beta 18;Delta 12;Gamma 10;Omega 8;Pi 6;Sigma 5;Theta 3;Lambda 3;Epsilon 2.5;Mu 1.5;Phi 1.5;Zeta 1;Tau 0.8;Psi 0.5;Chi 0.5;Rho 0.5;Kappa 0.5;Omicron 0.5;Eta 0.4;Nu 0.4;Upsilon 0.3;Iota 0.3;Xi 0.3"],
+["Name a type of tree","Oak 26;Maple 16;Pine 14;Birch 6;Willow 5;Palm 5;Cedar 4;Redwood 3.5;Elm 3;Apple 3;Spruce 2.5;Cherry 2;Fir 2;Sequoia 2;Cypress 1.5;Ash 1.5;Aspen 1.5;Beech 1.2;Eucalyptus 1;Banyan 0.8;Baobab 0.8;Magnolia 0.8;Hickory 0.6;Mahogany 0.5;Juniper 0.4;Ginkgo 0.4;Joshua tree 0.3;Larch 0.2;Hornbeam 0.1"],
+["Name a U.S. state","California 12;Texas 11;Florida 10;New York 10;Hawaii 5;Alaska 4;Colorado 3;Arizona 3;Nevada 3;Washington 3;Ohio 2.5;Georgia 2.5;Illinois 2.5;Michigan 2.5;Pennsylvania 2.5;Oregon 2;Montana 2;Utah 2;Virginia 2;Louisiana 1.5;Tennessee 1.5;Massachusetts 1.5;New Jersey 1.5;North Carolina 1.5;Maine 1.5;Wyoming 1.2;Kansas 1.2;South Carolina 1;Indiana 1;Missouri 1;Wisconsin 1;Minnesota 1;Idaho 1;Iowa 1;New Mexico 1;Vermont 0.8;Nebraska 0.8;Oklahoma 0.8;Kentucky 0.8;Alabama 0.8;Mississippi 0.6;Arkansas 0.6;Connecticut 0.6;Maryland 0.6;South Dakota 0.5;New Hampshire 0.4;West Virginia 0.4;Delaware 0.3;Rhode Island 0.3;North Dakota 0.3"],
+["Name a vegetable","Carrot 18;Broccoli 15;Potato 10;Spinach 8;Tomato 7;Lettuce 6;Onion 5;Corn 4;Cucumber 3.5;Pepper/Bell pepper 3;Celery 2.5;Cauliflower 2.5;Peas/Pea 2.5;Cabbage 2;Zucchini 1.5;Kale 1.5;Asparagus 1.2;Eggplant 1.2;Radish 1;Beet/Beetroot 1;Garlic 0.8;Pumpkin 0.8;Turnip 0.6;Artichoke 0.5;Brussels sprout 0.5;Leek 0.4;Kohlrabi 0.2;Parsnip 0.3;Rutabaga 0.2;Bok choy 0.3;Okra 0.4;Fennel 0.2;Celeriac 0.05"],
+["Name a bird","Eagle 14;Owl 12;Robin 8;Parrot 7;Penguin 7;Crow 5;Sparrow 5;Pigeon 4;Duck 4;Hawk 3.5;Flamingo 3;Cardinal 3;Blue jay/Bluejay 2.5;Hummingbird 2.5;Swan 2.5;Peacock 2;Seagull/Gull 2;Chicken 2;Falcon 1.8;Woodpecker 1.5;Ostrich 1.5;Toucan 1.2;Goose 1;Kiwi 1;Albatross 0.8;Pelican 0.8;Heron 0.6;Puffin 0.6;Kingfisher 0.5;Cassowary 0.3;Kookaburra 0.3;Shoebill 0.2;Lyrebird 0.1"],
+["Name a flower","Rose 28;Tulip 14;Daisy 12;Sunflower 10;Lily 6;Orchid 5;Daffodil 3;Lavender 2.5;Carnation 2;Marigold 1.8;Violet 1.5;Poppy 1.5;Peony 1.5;Lotus 1.2;Hibiscus 1;Iris 1;Dandelion 1;Jasmine 0.8;Pansy 0.8;Chrysanthemum 0.6;Hydrangea 0.6;Petunia 0.5;Zinnia 0.3;Snapdragon 0.3;Foxglove 0.2;Anemone 0.2;Edelweiss 0.15;Protea 0.1"],
+["Name a gemstone","Diamond 30;Ruby 16;Emerald 14;Sapphire 12;Amethyst 6;Opal 4;Topaz 3;Pearl 3;Garnet 2.5;Turquoise 2;Aquamarine 1.5;Jade 1.5;Peridot 1;Onyx 0.8;Citrine 0.7;Moonstone 0.6;Tanzanite 0.5;Obsidian 0.4;Tourmaline 0.4;Lapis lazuli/Lapis 0.3;Alexandrite 0.2;Spinel 0.1;Painite 0.05"],
+["Name a type of cheese","Cheddar 22;Mozzarella 14;Swiss 8;Parmesan 8;Brie 7;Gouda 5;Feta 5;Provolone 3;Blue cheese 3;Cream cheese 3;Colby 2;Pepper jack 2;American 2;Gorgonzola 1.8;Camembert 1.5;Havarti 1.2;Ricotta 1.2;Monterey jack 1;Halloumi 1;Manchego 0.8;Mascarpone 0.6;Gruyere 0.6;Roquefort 0.5;Edam 0.5;Munster 0.4;Asiago 0.3;Stilton 0.3;Pecorino 0.3;Limburger 0.2;Raclette 0.2;Casu marzu 0.02"],
+["Name a classical composer","Mozart 24;Beethoven 24;Bach 18;Chopin 6;Tchaikovsky 5;Vivaldi 4;Brahms 3;Handel 2.5;Schubert 2;Debussy 2;Haydn 1.5;Liszt 1.5;Wagner 1.2;Mahler 1;Verdi 1;Strauss 1;Stravinsky 0.8;Rachmaninoff 0.8;Dvorak 0.5;Grieg 0.5;Ravel 0.5;Satie 0.4;Puccini 0.4;Sibelius 0.3;Mendelssohn 0.3;Bartok 0.2;Pachelbel 0.2;Shostakovich 0.2;Telemann 0.1"],
+["Name a country in Europe","France 16;Germany 14;Italy 13;Spain 11;England/United Kingdom/UK 8;Greece 5;Sweden 4;Norway 3;Netherlands/Holland 3;Poland 2.5;Ireland 2.5;Portugal 2;Switzerland 2;Denmark 2;Austria 1.5;Belgium 1.5;Finland 1.5;Russia 1.5;Ukraine 1.2;Hungary 1;Czech Republic/Czechia 1;Romania 0.8;Croatia 0.8;Iceland 0.8;Serbia 0.5;Bulgaria 0.4;Slovakia 0.3;Estonia 0.3;Latvia 0.2;Lithuania 0.2;Luxembourg 0.2;Slovenia 0.2;Albania 0.2;Malta 0.15;Moldova 0.1;Andorra 0.1;Liechtenstein 0.05;San Marino 0.05"],
+["Name a country in Africa","Egypt 20;South Africa 15;Nigeria 10;Kenya 8;Morocco 6;Ethiopia 4;Ghana 4;Tanzania 3;Algeria 2.5;Uganda 2;Libya 1.8;Tunisia 1.8;Senegal 1.5;Sudan 1.5;Zimbabwe 1.5;Madagascar 1.5;Congo 1.2;Somalia 1;Angola 1;Zambia 0.8;Namibia 0.8;Botswana 0.8;Mali 0.7;Rwanda 0.7;Cameroon 0.6;Niger 0.4;Chad 0.4;Malawi 0.3;Gabon 0.2;Lesotho 0.2;Eritrea 0.2;Djibouti 0.15;Burundi 0.1;Togo 0.1;Eswatini/Swaziland 0.1;Comoros 0.05"],
+["Name a country in Asia","China 18;Japan 17;India 16;South Korea/Korea 7;Thailand 6;Vietnam 5;Indonesia 4;Philippines 3;Malaysia 2.5;Pakistan 2.5;Singapore 2;Turkey 2;Iran 1.8;Israel 1.5;Saudi Arabia 1.5;Iraq 1.2;Nepal 1;Bangladesh 1;North Korea 1;Mongolia 0.8;Afghanistan 0.8;Sri Lanka 0.7;Cambodia 0.7;Kazakhstan 0.5;Lebanon 0.5;Jordan 0.4;Myanmar/Burma 0.4;Laos 0.3;Qatar 0.3;Uzbekistan 0.2;Bhutan 0.2;Kyrgyzstan 0.15;Tajikistan 0.1;Brunei 0.1;Turkmenistan 0.1;Maldives 0.1"],
+["Name a U.S. president","Lincoln 18;Washington/George Washington 16;Trump 10;Obama 9;Kennedy/JFK 7;Biden 5;Franklin D. Roosevelt/FDR/Franklin Roosevelt 4;Jefferson 4;Reagan 3.5;Theodore Roosevelt/Teddy Roosevelt 3;Clinton 3;George W. Bush/Bush 2.5;Nixon 2;Adams 1.5;Jackson 1.2;Grant 1;Carter 1;Eisenhower 1;Truman 0.8;Madison 0.6;Monroe 0.6;Taft 0.3;Polk 0.2;Garfield 0.2;Buchanan 0.15;Fillmore 0.1"],
+["Name a famous scientist","Einstein/Albert Einstein 30;Newton/Isaac Newton 14;Darwin/Charles Darwin 8;Marie Curie/Curie 6;Galileo 5;Tesla/Nikola Tesla 5;Stephen Hawking/Hawking 4;Edison/Thomas Edison 3;Carl Sagan/Sagan 2.5;Pasteur 2;Faraday 1.5;Bohr 1.5;Feynman 1.5;Copernicus 1.2;Kepler 1;Mendel 1;Hubble 1;Oppenheimer 1;Fleming 0.8;Rosalind Franklin 0.6;Maxwell 0.6;Planck 0.5;Heisenberg 0.4;Lavoisier 0.3;Lise Meitner/Meitner 0.2;Chien-Shiung Wu 0.1"],
+["Name a card game","Poker 20;Solitaire 14;Uno 12;Go Fish 10;Blackjack 9;Hearts 4;Spades 4;Bridge 3.5;Rummy 3;War 3;Crazy Eights 2;Old Maid 1.5;Euchre 1.2;Cribbage 1;Texas Hold em/Holdem 1;Snap 0.8;Spit 0.6;Pinochle 0.5;Canasta 0.5;Skip-Bo/Skipbo 0.4;Magic the Gathering/Magic 0.4;Pokemon 0.3;Baccarat 0.3;Bullshit/Cheat 0.3;Egyptian Ratscrew 0.1;Mao 0.05"],
+["Name a language","Spanish 20;French 18;English 10;German 9;Chinese/Mandarin 8;Japanese 6;Italian 5;Russian 4;Arabic 3.5;Portuguese 3;Korean 2.5;Hindi 2;Latin 1.5;Greek 1;Dutch 1;Swedish 0.8;Turkish 0.6;Hebrew 0.6;Swahili 0.5;Polish 0.5;Vietnamese 0.4;Thai 0.3;Norwegian 0.3;Esperanto 0.2;Klingon 0.2;Tagalog 0.2;Navajo 0.1;Basque 0.1;Welsh 0.1"],
+["Name a car brand","Toyota 14;Ford 13;Honda 10;Chevrolet/Chevy 9;Tesla 8;BMW 7;Mercedes/Mercedes-Benz 6;Audi 4;Nissan 4;Volkswagen/VW 3.5;Hyundai 3;Jeep 2.5;Porsche 2;Ferrari 2;Lamborghini 2;Kia 1.8;Subaru 1.5;Mazda 1.5;Dodge 1.2;Volvo 1;Lexus 1;Cadillac 0.8;Buick 0.6;Jaguar 0.6;Bentley 0.5;Rolls Royce/Rolls-Royce 0.5;Maserati 0.4;Bugatti 0.4;McLaren 0.3;Mini 0.3;Alfa Romeo 0.2;Lotus 0.2;Pagani 0.1;Koenigsegg 0.1;Saab 0.1;Tatra 0.02"],
+["Name an ice cream flavor","Vanilla 28;Chocolate 24;Strawberry 12;Mint chocolate chip/Mint 6;Cookies and cream 5;Cookie dough 4;Rocky road 3;Butter pecan 2;Neapolitan 2;Coffee 1.5;Pistachio 1.5;Rainbow sherbet/Sherbet 1;Mango 1;Birthday cake 1;Coconut 0.8;Salted caramel 0.8;Lemon 0.6;Black cherry 0.4;Green tea/Matcha 0.4;Lavender 0.2;Black sesame 0.1;Ube 0.1"],
+["Name a pizza topping","Pepperoni 32;Cheese 14;Mushroom 11;Sausage 9;Onion 5;Bacon 4;Pineapple 4;Olives 3.5;Green pepper/Bell pepper 3;Ham 2.5;Spinach 1.5;Tomato 1.5;Chicken 1.2;Jalapeno 1.2;Basil 1;Anchovies 0.8;Garlic 0.6;Artichoke 0.5;Arugula 0.3;Prosciutto 0.3;Pesto 0.2;Corn 0.2;Egg 0.1;Clams 0.05"],
+["Name a breakfast food","Eggs/Egg 18;Pancakes/Pancake 14;Bacon 12;Cereal 10;Waffles/Waffle 8;Toast 7;Oatmeal 5;Sausage 4;Yogurt 3;French toast 3;Bagel 2.5;Muffin 2;Fruit 1.5;Hash browns 1.2;Omelette/Omelet 1.2;Biscuits/Biscuit 1;Croissant 1;Granola 0.8;Grits 0.5;Burrito 0.4;Smoothie 0.4;Crepe 0.3;Congee 0.1;Shakshuka 0.1"],
+["Name a fast food restaurant","McDonalds/McDonald’s 30;Burger King 12;Wendys/Wendy’s 8;Taco Bell 8;Subway 7;KFC 6;Chick-fil-A/Chickfila 6;Pizza Hut 3;Dominos/Domino’s 3;Popeyes 2;Chipotle 2;Arbys/Arby’s 1.5;In-N-Out/In N Out 1.5;Five Guys 1;Sonic 1;Dairy Queen 0.8;Jack in the Box 0.6;Whataburger 0.4;Panda Express 0.4;White Castle 0.3;Culvers/Culver’s 0.3;Wingstop 0.2;Del Taco 0.2;Raising Canes/Raising Cane’s 0.2;Jollibee 0.1;Krystal 0.05"],
+["Name a soft drink","Coca-Cola/Coke 30;Pepsi 18;Sprite 8;Dr Pepper 7;Mountain Dew 6;Fanta 5;7 Up/7up 3;Root beer 2.5;Ginger ale 2;Mello Yello 0.6;Sunkist 0.6;Barqs/Barq’s 0.5;Crush 0.5;A&W 0.5;Squirt 0.4;Mug 0.2;Faygo 0.2;Irn-Bru/Irn Bru 0.1;Moxie 0.1;Inca Kola 0.05;Vimto 0.05"],
+["Name a candy","Snickers 12;Skittles 10;M&Ms/M&M’s 10;Twix 7;Reeses/Reese’s 7;Kit Kat/Kitkat 6;Starburst 5;Hershey’s/Hersheys 5;Sour Patch Kids 4;Milky Way 3;Twizzlers 3;Gummy bears 3;Jolly Rancher 2;Butterfinger 2;3 Musketeers 1.5;Nerds 1.5;Swedish Fish 1.2;Tootsie Roll 1;Laffy Taffy 0.8;Warheads 0.8;Baby Ruth 0.7;Almond Joy 0.6;Mounds 0.4;Mike and Ike 0.4;Smarties 0.4;Pixy Stix 0.3;Necco wafers 0.1;Mary Jane 0.1;Salmiakki 0.02"],
+["Name a social media app","Instagram 22;TikTok 20;Facebook 16;Snapchat 10;YouTube 8;Twitter/X 8;Pinterest 3;Reddit 3;LinkedIn 2;Discord 2;WhatsApp 1.5;Tumblr 0.8;BeReal 0.5;Threads 0.5;Twitch 0.4;Bluesky 0.3;MySpace 0.3;Telegram 0.2;Mastodon 0.1;Vine 0.1;Friendster 0.05"],
+["Name a sport","Basketball 14;Soccer/Football 14;Baseball 10;Tennis 8;Hockey 6;Golf 5;Swimming 4;Volleyball 4;Rugby 3;Cricket 3;Boxing 2.5;Track/Running 2;Lacrosse 2;Wrestling 2;Softball 1.5;Badminton 1.2;Gymnastics 1.2;Skiing 1;Cycling 1;Archery 0.8;Fencing 0.6;Curling 0.5;Polo 0.4;Handball 0.4;Squash 0.3;Pickleball 0.3;Water polo 0.3;Jai alai 0.1;Sepak takraw 0.05"],
+["Name a farm animal","Cow 22;Pig 18;Chicken 16;Horse 11;Sheep 9;Goat 6;Duck 4;Turkey 2;Donkey 2;Rooster 1.5;Goose 1.2;Llama 1;Alpaca 0.8;Rabbit 0.6;Mule 0.4;Ox 0.3;Bull 0.3;Guinea fowl 0.1;Emu 0.1;Yak 0.1"],
+["Name an animal found in Africa","Lion 24;Elephant 20;Giraffe 14;Zebra 9;Hippo/Hippopotamus 6;Rhino/Rhinoceros 5;Cheetah 4;Gorilla 3;Leopard 3;Crocodile 2;Monkey 1.5;Hyena 1.5;Meerkat 1.2;Wildebeest 1;Antelope 0.8;Buffalo 0.7;Warthog 0.6;Baboon 0.5;Chimpanzee/Chimp 0.5;Ostrich 0.4;Flamingo 0.3;Okapi 0.2;Aardvark 0.2;Pangolin 0.1;Gerenuk 0.05;Fossa 0.05"],
+["Name an insect","Ant 18;Butterfly 14;Bee 12;Fly 8;Mosquito 8;Ladybug/Ladybird 6;Beetle 5;Grasshopper 4;Dragonfly 4;Cricket 3;Moth 3;Wasp 3;Cockroach 2.5;Caterpillar 2;Firefly 1.5;Cicada 1.2;Termite 1;Praying mantis/Mantis 1;Flea 0.8;Locust 0.5;Aphid 0.4;Earwig 0.3;Stick insect 0.3;Weevil 0.2;Mayfly 0.1;Lacewing 0.05"],
+["Name a type of shark","Great white 30;Hammerhead 15;Tiger shark/Tiger 10;Bull shark/Bull 6;Whale shark 5;Mako 4;Nurse shark/Nurse 3;Blue shark 2;Goblin shark 1.5;Megalodon 1.5;Basking shark 1;Lemon shark 1;Thresher 0.8;Greenland shark 0.6;Reef shark 0.5;Cookiecutter 0.3;Frilled shark 0.3;Wobbegong 0.2;Zebra shark 0.1;Megamouth 0.1;Carpet shark 0.05"],
+["Name a tool","Hammer 26;Screwdriver 18;Wrench 12;Saw 9;Drill 8;Pliers 7;Tape measure 3;Level 2;Chisel 1.5;Crowbar 1;Axe 1;Shovel 1;Sander 0.8;Allen wrench 0.7;Mallet 0.6;Hacksaw 0.5;Socket wrench 0.5;Vise 0.4;Awl 0.2;Plane 0.2;Router 0.2;Spokeshave 0.05;Adze 0.05"],
+["Name a piece of furniture","Chair 20;Table 16;Bed 14;Couch/Sofa 12;Desk 8;Dresser 4;Bookshelf/Bookcase 4;Nightstand 3;Wardrobe 2;Stool 2;Ottoman 1.5;Cabinet 1.5;Armchair 1.2;Recliner 1;Futon 0.8;Bench 0.8;Loveseat 0.6;Credenza 0.3;Hutch 0.3;Chaise 0.2;Settee 0.1;Chiffonier 0.05"],
+["Name an article of clothing","Shirt 18;Pants 14;Socks/Sock 10;Shoes 8;Jacket 6;Dress 6;Hat 5;Jeans 5;Shorts 4;Sweater 3;Skirt 3;Underwear 2.5;Hoodie 2.5;Coat 2;Gloves 1.5;Scarf 1.5;Tie 1;Belt 1;Pajamas 0.8;Vest 0.6;Leggings 0.6;Kilt 0.3;Poncho 0.3;Cardigan 0.5;Cravat 0.1;Kimono 0.2;Fez 0.05"],
+["Name a holiday","Christmas 28;Halloween 16;Thanksgiving 12;Easter 9;New Year’s/New Years 6;Valentine’s Day/Valentines Day 5;Fourth of July/Independence Day 4;Hanukkah 2.5;Memorial Day 1.5;Labor Day 1.2;Diwali 1;Mother’s Day 1;Father’s Day 1;Cinco de Mayo 0.8;Martin Luther King Day/MLK Day 0.8;Presidents Day 0.6;Ramadan 0.5;Eid 0.5;Kwanzaa 0.4;St. Patrick’s Day/St Patricks Day 0.4;Veterans Day 0.3;Juneteenth 0.3;Groundhog Day 0.2;Yom Kippur 0.2;Purim 0.1;Boxing Day 0.1;Holi 0.1;Bastille Day 0.05"],
+["Name a zodiac sign","Leo 14;Scorpio 12;Gemini 10;Aries 9;Libra 9;Taurus 8;Virgo 8;Cancer 8;Sagittarius 8;Capricorn 7;Aquarius 7;Pisces 7"],
+["Name a rock band","Beatles/The Beatles 18;Queen 12;Rolling Stones/The Rolling Stones 9;Led Zeppelin 8;AC/DC/ACDC 7;Nirvana 6;Pink Floyd 5;Metallica 4;Foo Fighters 3;Green Day 3;U2 2.5;Guns N’ Roses/Guns N Roses 2.5;Aerosmith 2;The Who/Who 1.5;Radiohead 1.5;Kiss 1.2;Fleetwood Mac 1.2;Coldplay 1;Imagine Dragons 1;The Doors/Doors 1;Red Hot Chili Peppers 1;Rush 0.6;Journey 0.6;Weezer 0.5;Tool 0.4;Yes 0.3;Pavement 0.2;Slint 0.1"],
+["Name a famous U.S. city","New York/New York City/NYC 24;Los Angeles/LA 16;Chicago 12;Miami 6;San Francisco 6;Las Vegas 6;Houston 4;Boston 4;Seattle 3;Washington DC/Washington/DC 3;New Orleans 2.5;Dallas 2;Atlanta 2;Philadelphia 2;Denver 1.5;San Diego 1.5;Phoenix 1.2;Nashville 1.2;Detroit 1;Austin 1;Portland 0.8;Minneapolis 0.5;Pittsburgh 0.5;Honolulu 0.4;Salt Lake City 0.3;Boise 0.1;Fargo 0.1;Duluth 0.05"],
+["Name a famous landmark","Eiffel Tower 22;Statue of Liberty 14;Great Wall of China/Great Wall 10;Pyramids/Great Pyramid/Pyramid of Giza 8;Big Ben 6;Colosseum 6;Taj Mahal 5;Golden Gate Bridge 4;Mount Rushmore 3;Machu Picchu 2.5;Leaning Tower of Pisa 2.5;Stonehenge 2;Sydney Opera House 2;Christ the Redeemer 1.5;Acropolis/Parthenon 1.5;Space Needle 1;Brandenburg Gate 0.8;Angkor Wat 0.8;Petra 0.6;Burj Khalifa 0.6;Sagrada Familia 0.5;Chichen Itza 0.5;Moai 0.3;Neuschwanstein 0.3;Hagia Sophia 0.3;Easter Island 0.2;Tower Bridge 0.2;Mont Saint-Michel/Mont Saint Michel 0.1;Gateway Arch 0.1"],
+["Name a mythical creature","Dragon 24;Unicorn 16;Mermaid 10;Phoenix 7;Centaur 5;Minotaur 4;Griffin/Gryphon 4;Pegasus 3.5;Fairy 3;Werewolf 3;Vampire 3;Cyclops 2;Medusa 1.8;Hydra 1.5;Kraken 1.5;Sphinx 1.2;Yeti/Bigfoot 1.2;Chimera 1;Banshee 0.6;Basilisk 0.6;Harpy 0.6;Troll 0.5;Leprechaun 0.5;Kitsune 0.4;Cerberus 0.4;Selkie 0.2;Wendigo 0.2;Chupacabra 0.2;Jackalope 0.1;Tanuki 0.1;Thunderbird 0.1"],
+["Name a school subject","Math/Mathematics 24;English 16;Science 14;History 10;Art 6;Gym/PE/Physical education 5;Music 4;Biology 3;Chemistry 3;Physics 2.5;Geography 2.5;Spanish 2;Social studies 1.5;Reading 1.5;Writing 1.2;Algebra 1;Geometry 1;Economics 0.8;Drama 0.8;Computer science 0.8;French 0.6;Health 0.6;Shop/Woodshop 0.4;Calculus 0.4;Home economics/Home ec 0.3;Psychology 0.3;Latin 0.2;Philosophy 0.2;Typing 0.1;Penmanship 0.05"],
+["Name a famous inventor","Thomas Edison/Edison 30;Nikola Tesla/Tesla 14;Alexander Graham Bell/Bell 8;Leonardo da Vinci/Da Vinci 6;Benjamin Franklin/Franklin 6;Wright brothers/Wright 5;Henry Ford/Ford 4;Johannes Gutenberg/Gutenberg 3;Steve Jobs/Jobs 2.5;Samuel Morse/Morse 1.5;Guglielmo Marconi/Marconi 1;James Watt/Watt 1;Eli Whitney 1;Tim Berners-Lee/Berners-Lee 0.8;George Washington Carver/Carver 0.7;Archimedes 0.6;Karl Benz/Benz 0.5;Alfred Nobel/Nobel 0.4;Elijah McCoy 0.2;Garrett Morgan 0.1;Hedy Lamarr/Lamarr 0.1;Lewis Latimer 0.05"],
+["Name a U.S. national park","Yellowstone 24;Yosemite 18;Grand Canyon 16;Zion 6;Glacier 4;Great Smoky Mountains/Smoky Mountains 4;Acadia 3;Rocky Mountain 3;Arches 2.5;Grand Teton/Teton 2.5;Joshua Tree 2;Bryce Canyon/Bryce 2;Death Valley 1.5;Everglades 1.5;Olympic 1.2;Sequoia 1;Denali 1;Badlands 0.8;Mount Rainier/Rainier 0.8;Canyonlands 0.6;Redwood 0.5;Shenandoah 0.5;Big Bend 0.4;Hot Springs 0.2;Mammoth Cave 0.2;Carlsbad Caverns 0.2;Channel Islands 0.1;Congaree 0.05;Gates of the Arctic 0.05"],
+["Name a river","Nile 20;Amazon 18;Mississippi 14;Thames 5;Missouri 4;Yangtze 4;Colorado 3.5;Danube 3.5;Rhine 3;Ganges 3;Hudson 2.5;Seine 2.5;Yellow River/Huang He 1.5;Euphrates 1;Tigris 1;Rio Grande 1;Congo 1;Volga 0.8;Mekong 0.8;Ohio 0.8;Jordan 0.6;Columbia 0.5;Indus 0.5;Niger 0.4;Zambezi 0.3;Tiber 0.3;Orinoco 0.2;Loire 0.2;Murray 0.1;Lena 0.05"],
+["Name a desert","Sahara 36;Gobi 12;Mojave 8;Atacama 6;Arabian 5;Kalahari 4;Sonoran 3;Namib 2.5;Chihuahuan 1.5;Great Basin 1;Antarctic/Antarctica 1;Thar 1;Negev 0.8;Syrian 0.5;Patagonian/Patagonia 0.5;Great Victoria 0.4;Gibson 0.2;Taklamakan 0.2;Simpson 0.1;Karakum 0.1;Kyzylkum 0.05"],
+["Name an island","Hawaii 14;Greenland 10;Madagascar 7;Iceland 7;Cuba 6;Ireland 5;Jamaica 5;Australia 4;Bali 4;Manhattan 3;Sicily 3;Great Britain 3;Japan 2.5;Puerto Rico 2.5;Tahiti 2;Crete 2;Borneo 1.8;Sardinia 1.5;Cyprus 1.5;Fiji 1.5;Maui 1.2;Corsica 1;Tasmania 1;Sri Lanka 1;New Zealand 1;Santorini 1;Mauritius 0.6;Honshu 0.4;Sumatra 0.4;Java 0.4;Zanzibar 0.4;Svalbard 0.2;Tristan da Cunha 0.05;Pitcairn 0.05"]
+].concat(`Name a color of the rainbow;Red;Blue;Green;Yellow;Orange;Violet/Purple;Indigo
+Name a Disney princess;Cinderella;Ariel;Belle;Jasmine;Snow White;Rapunzel;Mulan;Aurora/Sleeping Beauty;Moana;Tiana;Pocahontas;Merida;Raya
+Name a chess piece;Queen;King;Knight;Pawn;Bishop;Rook/Castle
+Name one of the Great Lakes;Superior;Michigan;Erie;Ontario;Huron
+Name a Canadian province or territory;Ontario;Quebec;British Columbia;Alberta;Manitoba;Nova Scotia;Saskatchewan;Newfoundland/Newfoundland and Labrador;New Brunswick;Yukon;Prince Edward Island/PEI;Nunavut;Northwest Territories
+Name an Australian state or territory;New South Wales/NSW;Queensland;Victoria;Western Australia;Tasmania;South Australia;Northern Territory;Australian Capital Territory/ACT
+Name a Mexican state;Jalisco;Chihuahua;Yucatan;Sonora;Oaxaca;Chiapas;Sinaloa;Baja California;Quintana Roo;Veracruz;Puebla;Michoacan;Guerrero;Nuevo Leon;Durango;Guanajuato;Tabasco;Coahuila;Tamaulipas;Zacatecas;Nayarit;Campeche;Colima;Hidalgo;Tlaxcala
+Name a country in North America or the Caribbean;United States/USA/US/America;Canada;Mexico;Cuba;Jamaica;Panama;Costa Rica;Haiti;Guatemala;Dominican Republic;Bahamas;Honduras;Nicaragua;El Salvador;Belize;Barbados;Trinidad and Tobago/Trinidad;Grenada;Saint Lucia/St Lucia;Dominica;Antigua and Barbuda/Antigua;Saint Kitts and Nevis/St Kitts
+Name a country in Oceania;Australia;New Zealand;Fiji;Papua New Guinea;Samoa;Tonga;Vanuatu;Solomon Islands;Kiribati;Palau;Micronesia;Tuvalu;Nauru;Marshall Islands
+Name a capital city in Europe;Paris;London;Rome;Berlin;Madrid;Athens;Amsterdam;Lisbon;Vienna;Dublin;Moscow;Stockholm;Oslo;Prague;Copenhagen;Brussels;Warsaw;Budapest;Helsinki;Reykjavik;Bern;Kyiv/Kiev;Belgrade;Sofia;Zagreb;Bucharest;Riga;Tallinn;Vilnius;Ljubljana;Valletta;Tirana;Chisinau;Podgorica;Vaduz
+Name a U.S. state capital;Sacramento;Austin;Denver;Boston;Albany;Atlanta;Phoenix;Tallahassee;Honolulu;Nashville;Juneau;Salem;Olympia;Columbus;Springfield;Richmond;Raleigh;Madison;Lansing;Boise;Salt Lake City;Santa Fe;Des Moines;Topeka;Trenton;Annapolis;Helena;Cheyenne;Bismarck;Pierre;Montpelier;Dover;Frankfort;Carson City
+Name a body part with exactly three letters;Eye;Arm;Leg;Ear;Toe;Hip;Lip;Rib;Gum;Jaw
+Name an organ in the human body;Heart;Liver;Lungs/Lung;Brain;Kidney;Stomach;Skin;Intestine;Pancreas;Spleen;Bladder;Gallbladder;Appendix;Thyroid;Esophagus;Uterus;Thymus;Adrenal gland;Pituitary
+Name a blood type;O negative/O-;O positive/O+;A positive/A+;AB negative/AB-;AB positive/AB+;B positive/B+;A negative/A-;B negative/B-
+Name a noble gas;Helium;Neon;Argon;Xenon;Krypton;Radon;Oganesson
+Name an element named after a place;Californium;Americium;Europium;Francium;Germanium;Polonium;Scandium;Berkelium;Strontium;Ytterbium;Yttrium;Gallium;Hassium;Lutetium;Holmium;Rhenium;Thulium;Dubnium;Darmstadtium;Moscovium;Nihonium;Tennessine
+Name a constellation;Orion;Big Dipper/Ursa Major;Leo;Cassiopeia;Little Dipper/Ursa Minor;Scorpius/Scorpio;Gemini;Andromeda;Taurus;Cygnus;Draco;Pegasus;Aquarius;Lyra;Perseus;Canis Major;Southern Cross/Crux;Hercules;Cepheus;Aquila;Centaurus;Bootes;Hydra;Delphinus;Lacerta
+Name a branch of science;Biology;Chemistry;Physics;Astronomy;Geology;Zoology;Botany;Psychology;Ecology;Anatomy;Meteorology;Genetics;Microbiology;Paleontology;Oceanography;Neuroscience;Entomology;Seismology;Mycology;Ornithology;Herpetology;Limnology
+Name a unit of measurement;Meter;Inch;Foot;Pound;Kilogram;Mile;Gram;Liter;Ounce;Second;Yard;Gallon;Kilometer;Celsius;Watt;Volt;Acre;Ampere;Joule;Newton;Hertz;Pascal;Kelvin;Fathom;Furlong;Hectare;Candela;Mole;Parsec;Hogshead;Smoot
+Name a geometric shape;Circle;Square;Triangle;Rectangle;Hexagon;Pentagon;Octagon;Oval;Rhombus;Trapezoid;Parallelogram;Diamond;Star;Cube;Sphere;Ellipse;Heptagon;Decagon;Nonagon;Dodecahedron;Torus;Icosahedron
+Name a shade of blue;Navy;Sky blue;Royal blue;Teal;Turquoise;Baby blue;Azure;Cobalt;Cyan;Indigo;Cerulean;Sapphire;Periwinkle;Aqua;Midnight blue;Powder blue;Ultramarine;Cornflower;Prussian blue;Steel blue
+Name a type of dance;Ballet;Hip hop;Salsa;Tango;Waltz;Tap;Jazz;Ballroom;Swing;Breakdance/Breakdancing;Foxtrot;Flamenco;Contemporary;Rumba;Cha cha;Samba;Polka;Line dance;Bachata;Merengue;Mambo;Quickstep;Jive;Bharatanatyam
+Name a music genre;Rock;Pop;Hip hop;Country;Jazz;Rap;Classical;Blues;R&B/RnB;Metal;EDM;Reggae;Punk;Folk;Soul;Techno;Indie;Funk;Disco;Gospel;House;K-pop/Kpop;Grunge;Ska;Bluegrass;Dubstep;Shoegaze;Zydeco
+Name a Beatles song;Hey Jude;Let It Be;Yesterday;Here Comes the Sun;Come Together;Yellow Submarine;Help;Twist and Shout;All You Need Is Love;Blackbird;Something;I Want to Hold Your Hand;Penny Lane;Strawberry Fields Forever;A Day in the Life;Eleanor Rigby;In My Life;Revolution;Octopus's Garden;Norwegian Wood;Michelle;Rain
+Name a Harry Potter character;Harry Potter/Harry;Hermione;Ron;Dumbledore;Snape;Voldemort;Draco;Hagrid;Sirius;McGonagall;Luna;Neville;Dobby;Ginny;Bellatrix;Lupin;Fred;George;Cedric;Cho Chang;Umbridge;Lucius;Slughorn;Trelawney;Filch;Kreacher
+Name a Pixar movie;Toy Story;Finding Nemo;Up;Cars;Monsters Inc;The Incredibles;Inside Out;Coco;Ratatouille;WALL-E/Walle;Brave;Soul;Finding Dory;Turning Red;Luca;A Bug's Life;Elemental;Onward;Lightyear;The Good Dinosaur;Elio
+Name a Star Wars character;Darth Vader/Vader;Luke Skywalker/Luke;Yoda;Han Solo;Leia;Chewbacca/Chewie;Obi-Wan Kenobi/Obi Wan;R2D2;C3PO;Anakin;Rey;Kylo Ren;Palpatine;Boba Fett;Padme;Grogu;Mace Windu;Darth Maul;Lando;Ahsoka;Jabba;Qui-Gon Jinn/Qui Gon;Finn;Poe;Jar Jar Binks/Jar Jar;Greedo;Admiral Ackbar/Ackbar
+Name a Simpsons character;Homer;Bart;Lisa;Marge;Maggie;Ned Flanders/Flanders;Mr Burns/Burns;Krusty;Milhouse;Moe;Apu;Nelson;Ralph;Barney;Smithers;Skinner;Grampa/Abe;Chief Wiggum/Wiggum;Otto;Willie;Comic Book Guy;Sideshow Bob;Patty;Selma
+Name a Pokemon;Pikachu;Charizard;Bulbasaur;Squirtle;Charmander;Eevee;Mewtwo;Jigglypuff;Snorlax;Mew;Gengar;Meowth;Psyduck;Gyarados;Lucario;Blastoise;Venusaur;Magikarp;Onix;Ditto;Greninja;Dragonite;Lugia;Rayquaza;Gardevoir;Mimikyu
+Name a video game franchise;Mario/Super Mario;Call of Duty;Minecraft;Zelda/Legend of Zelda;Grand Theft Auto/GTA;Pokemon;Halo;Fortnite;Sonic;FIFA;Assassin's Creed;Final Fantasy;Resident Evil;The Sims;God of War;Elder Scrolls/Skyrim;Metroid;Kirby;Tetris;Metal Gear;Fallout;Doom;Mass Effect;Persona;Yakuza;EarthBound
+Name a superhero;Superman;Batman;Spider-Man/Spiderman;Wonder Woman;Iron Man;Captain America;Hulk;Thor;Flash;Black Widow;Black Panther;Aquaman;Wolverine;Green Lantern;Deadpool;Captain Marvel;Doctor Strange;Ant-Man;Hawkeye;Daredevil;Green Arrow;Cyborg;Storm;Shazam;Blue Beetle
+Name a Marvel or DC villain;Joker;Thanos;Loki;Lex Luthor;Venom;Green Goblin;Harley Quinn;Magneto;Ultron;Penguin;Catwoman;Riddler;Two-Face;Bane;Red Skull;Doctor Octopus/Doc Ock;Darkseid;Doctor Doom/Doom;Killmonger;Scarecrow;Poison Ivy;Mr Freeze;Brainiac;Deathstroke;Kingpin;Mysterio
+Name a Roman god or goddess;Jupiter;Mars;Venus;Neptune;Mercury;Pluto;Juno;Minerva;Diana;Apollo;Saturn;Vulcan;Ceres;Cupid;Bacchus;Vesta;Janus;Flora;Faunus;Bellona;Fortuna
+Name a Norse god or goddess;Thor;Odin;Loki;Freya/Freyja;Frigg;Hel;Baldur/Balder;Heimdall;Tyr;Freyr;Njord;Bragi;Idunn;Skadi;Vidar;Sif;Ullr;Forseti
+Name an Egyptian god or goddess;Ra;Anubis;Osiris;Isis;Horus;Set/Seth;Thoth;Bastet;Hathor;Sekhmet;Sobek;Nut;Amun;Ptah;Maat;Geb;Khonsu;Nephthys;Shu;Taweret;Khepri
+Name a Wonder of the World (ancient or new);Great Pyramid/Pyramids;Great Wall of China/Great Wall;Colosseum;Taj Mahal;Machu Picchu;Hanging Gardens;Petra;Christ the Redeemer;Chichen Itza;Colossus of Rhodes/Colossus;Lighthouse of Alexandria/Lighthouse;Statue of Zeus;Temple of Artemis;Mausoleum at Halicarnassus/Mausoleum
+Name a month with 31 days;January;December;July;August;March;May;October
+Name an animal in the Chinese zodiac;Dragon;Tiger;Rat;Snake;Horse;Monkey;Dog;Rabbit;Pig;Rooster;Ox;Goat/Sheep
+Name a playing card suit or face card;Hearts;Spades;Ace;King;Diamonds;Queen;Clubs;Jack
+Name a Monopoly property;Boardwalk;Park Place;Baltic Avenue;Mediterranean Avenue;Marvin Gardens;Illinois Avenue;New York Avenue;Pennsylvania Avenue;Atlantic Avenue;Kentucky Avenue;St Charles Place;Tennessee Avenue;Vermont Avenue;Oriental Avenue;Connecticut Avenue;Ventnor Avenue;Pacific Avenue;Indiana Avenue;Virginia Avenue;States Avenue;St James Place;North Carolina Avenue
+Name a reptile;Snake;Lizard;Crocodile;Turtle;Alligator;Iguana;Gecko;Komodo dragon;Chameleon;Tortoise;Cobra;Python;Bearded dragon;Rattlesnake;Anaconda;Skink;Gila monster;Caiman;Gharial;Tuatara
+Name an amphibian;Frog;Toad;Salamander;Newt;Axolotl;Tree frog;Bullfrog;Poison dart frog;Caecilian;Hellbender;Mudpuppy;Olm
+Name a freshwater fish;Trout;Bass;Salmon;Catfish;Goldfish;Carp;Pike;Perch;Piranha;Bluegill;Walleye;Tilapia;Sturgeon;Guppy;Betta;Sunfish;Crappie;Minnow;Muskie/Muskellunge;Gar;Eel;Paddlefish;Arapaima;Bowfin
+Name a sea mammal;Dolphin;Whale;Seal;Orca/Killer whale;Sea lion;Walrus;Manatee;Otter/Sea otter;Blue whale;Porpoise;Humpback;Narwhal;Dugong;Beluga;Polar bear;Sperm whale;Vaquita
+Name a big cat or wild cat;Lion;Tiger;Cheetah;Leopard;Jaguar;Panther;Cougar/Puma/Mountain lion;Lynx;Bobcat;Snow leopard;Ocelot;Serval;Caracal;Clouded leopard;Margay;Fishing cat;Pallas cat/Manul
+Name a marsupial;Kangaroo;Koala;Opossum/Possum;Wombat;Wallaby;Tasmanian devil;Sugar glider;Quokka;Bandicoot;Numbat;Bilby;Quoll;Cuscus
+Name a primate;Chimpanzee/Chimp;Gorilla;Monkey;Orangutan;Human;Baboon;Lemur;Gibbon;Bonobo;Macaque;Marmoset;Mandrill;Capuchin;Tamarin;Tarsier;Loris;Aye-aye;Galago/Bushbaby
+Name a cat breed;Siamese;Persian;Maine Coon;Sphynx;Bengal;Ragdoll;British Shorthair;Scottish Fold;Russian Blue;Tabby;Abyssinian;Birman;Burmese;Manx;Himalayan;Norwegian Forest;Savannah;Munchkin;Devon Rex;Ocicat;LaPerm
+Name a horse breed or coat color;Arabian;Mustang;Thoroughbred;Clydesdale;Appaloosa;Palomino;Quarter horse;Pinto;Friesian;Shetland;Paint;Shire;Percheron;Morgan;Andalusian;Buckskin;Lipizzaner;Haflinger;Akhal-Teke
+Name a nut or seed;Peanut;Almond;Cashew;Walnut;Pecan;Pistachio;Sunflower;Macadamia;Hazelnut;Pumpkin;Chia;Brazil nut;Sesame;Flax;Pine nut;Chestnut;Poppy;Hemp
+Name a berry;Strawberry;Blueberry;Raspberry;Blackberry;Cranberry;Gooseberry;Mulberry;Boysenberry;Elderberry;Huckleberry;Acai;Goji;Lingonberry;Currant;Cloudberry;Salmonberry
+Name a citrus fruit;Orange;Lemon;Lime;Grapefruit;Tangerine;Mandarin;Clementine;Pomelo;Kumquat;Blood orange;Yuzu;Tangelo;Citron;Ugli fruit;Bergamot
+Name a type of bread;White;Wheat;Sourdough;Rye;Baguette;Pita;Naan;Ciabatta;Bagel;Brioche;Focaccia;Pumpernickel;Challah;Multigrain;Croissant;Tortilla;Cornbread;Flatbread;Soda bread;Roti;Injera;Lavash
+Name a sauce or condiment;Ketchup;Mustard;Mayonnaise/Mayo;Barbecue/BBQ;Ranch;Hot sauce;Soy sauce;Salsa;Alfredo;Marinara;Pesto;Relish;Sriracha;Teriyaki;Gravy;Hollandaise;Tartar;Aioli;Vinegar;Wasabi;Chimichurri;Tzatziki;Bechamel;Gochujang
+Name a Japanese food;Sushi;Ramen;Tempura;Udon;Miso soup/Miso;Sashimi;Teriyaki;Mochi;Onigiri;Soba;Gyoza;Wagyu;Takoyaki;Yakitori;Katsu/Tonkatsu;Edamame;Natto;Okonomiyaki;Donburi;Dorayaki;Unagi
+Name a Mexican dish;Taco;Burrito;Enchilada;Quesadilla;Tamale;Nachos;Guacamole;Fajitas;Churro;Pozole;Chimichanga;Mole;Tostada;Elote;Chilaquiles;Ceviche;Sopes;Flautas;Menudo;Huarache;Gordita
+Name a dessert;Cake;Ice cream;Pie;Cookie;Brownie;Cheesecake;Pudding;Donut;Cupcake;Tiramisu;Creme brulee;Flan;Mousse;Macaron;Cobbler;Eclair;Baklava;Gelato;Sundae;Parfait;Cannoli;Souffle;Pavlova;Trifle
+Name a hot drink;Coffee;Tea;Hot chocolate/Cocoa;Latte;Cappuccino;Espresso;Cider;Mocha;Chai;Macchiato;Americano;Matcha;Flat white;Eggnog;Mulled wine;Broth;Yerba mate
+Name a kitchen appliance;Microwave;Refrigerator/Fridge;Oven;Toaster;Blender;Stove;Dishwasher;Air fryer;Mixer;Coffee maker;Freezer;Kettle;Slow cooker/Crockpot;Food processor;Instant Pot;Waffle iron;Juicer;Rice cooker;Toaster oven;Dehydrator
+Name something you find in a bathroom;Toilet;Sink;Shower;Towel;Toothbrush;Mirror;Soap;Bathtub;Toothpaste;Toilet paper;Shampoo;Razor;Floss;Comb;Plunger;Bath mat;Scale;Loofah
+Name a school supply;Pencil;Pen;Paper;Notebook;Eraser;Ruler;Glue;Scissors;Backpack;Crayons;Markers;Binder;Highlighter;Folder;Calculator;Sharpener;Stapler;Compass;Protractor;Index cards
+Name a mode of transportation;Car;Bus;Train;Plane/Airplane;Bike/Bicycle;Boat;Subway;Motorcycle;Walking;Helicopter;Ship;Scooter;Truck;Taxi;Skateboard;Horse;Tram;Ferry;Hot air balloon;Submarine;Gondola;Rickshaw;Hovercraft;Zeppelin/Blimp
+Name a job or profession;Doctor;Teacher;Nurse;Lawyer;Police officer/Police;Firefighter;Engineer;Chef;Dentist;Pilot;Accountant;Farmer;Plumber;Electrician;Artist;Scientist;Mechanic;Architect;Veterinarian/Vet;Librarian;Pharmacist;Carpenter;Welder;Actuary;Cartographer
+Name an emotion;Happiness/Happy;Sadness/Sad;Anger/Angry;Fear;Joy;Love;Surprise;Disgust;Anxiety;Excitement;Jealousy;Shame;Guilt;Pride;Envy;Boredom;Hope;Loneliness;Awe;Contempt;Nostalgia;Schadenfreude
+Name a punctuation mark;Period;Comma;Question mark;Exclamation point/Exclamation mark;Apostrophe;Colon;Semicolon;Quotation marks/Quotes;Hyphen;Parentheses;Dash;Ellipsis;Bracket;Slash;Brace;Interrobang
+Name a natural disaster;Earthquake;Tornado;Hurricane;Flood;Tsunami;Volcano/Eruption;Wildfire;Blizzard;Drought;Avalanche;Landslide;Typhoon;Cyclone;Sinkhole;Heat wave;Hailstorm;Mudslide;Derecho
+Name a famous explorer;Christopher Columbus/Columbus;Magellan;Marco Polo;Lewis and Clark/Lewis;Neil Armstrong/Armstrong;Vasco da Gama/da Gama;James Cook/Cook;Amerigo Vespucci/Vespucci;Hernan Cortes/Cortes;Amelia Earhart/Earhart;Leif Erikson;Ernest Shackleton/Shackleton;Roald Amundsen/Amundsen;Francis Drake/Drake;Pizarro;Henry Hudson/Hudson;Ponce de Leon;Edmund Hillary/Hillary;Ibn Battuta;David Livingstone/Livingstone;Zheng He
+Name a famous author;Shakespeare;Stephen King/King;JK Rowling/Rowling;Charles Dickens/Dickens;Mark Twain/Twain;Jane Austen/Austen;Hemingway;Tolkien;Dr Seuss/Seuss;George Orwell/Orwell;Fitzgerald;Roald Dahl/Dahl;Agatha Christie/Christie;Poe;Tolstoy;Dostoevsky;Virginia Woolf/Woolf;Steinbeck;Toni Morrison/Morrison;Kafka;Vonnegut;Borges
+Name a programming language;Python;Java;JavaScript;Cpp/C++;C;HTML;C sharp/C#;Ruby;Swift;PHP;Rust;Go;SQL;Kotlin;TypeScript;R;Scratch;Perl;Assembly;Lua;Fortran;COBOL;Haskell;Scala;Lisp;Erlang;Brainfuck
+Name a country in the Middle East;Saudi Arabia;Iran;Iraq;Israel;Egypt;Syria;Jordan;Lebanon;Turkey;UAE/United Arab Emirates;Qatar;Yemen;Kuwait;Oman;Bahrain;Cyprus
+Name a country that is an island nation;Japan;Cuba;Jamaica;Madagascar;Iceland;New Zealand;Philippines;Indonesia;Sri Lanka;Fiji;Maldives;Bahamas;Malta;Singapore;Mauritius;Seychelles;Samoa;Comoros;Nauru
+Name a landlocked country;Switzerland;Austria;Mongolia;Nepal;Bolivia;Hungary;Afghanistan;Paraguay;Chad;Czechia/Czech Republic;Ethiopia;Luxembourg;Bhutan;Mali;Liechtenstein;Laos;Uzbekistan;Lesotho;San Marino
+Name a country with a red and white flag;Canada;Japan;Switzerland;Denmark;Poland;Austria;Indonesia;Peru;Turkey;Monaco;Singapore;Qatar;Bahrain;Latvia;Tunisia;Malta;Tonga
+Name a state that borders Mexico;Texas;California;Arizona;New Mexico
+Name a New England state;Massachusetts;Maine;Vermont;Connecticut;New Hampshire;Rhode Island
+Name a country in Central America;Costa Rica;Panama;Guatemala;Honduras;Nicaragua;El Salvador;Belize
+Name a Scandinavian or Nordic country;Sweden;Norway;Denmark;Finland;Iceland
+Name a city in Texas;Houston;Dallas;Austin;San Antonio;Fort Worth;El Paso;Arlington;Corpus Christi;Plano;Lubbock;Amarillo;Waco;Galveston;Laredo;Abilene;Marfa
+Name a city in Italy;Rome;Venice;Milan;Florence;Naples;Pisa;Verona;Turin;Bologna;Genoa;Palermo;Siena;Pompeii;Bari;Trieste;Parma;Modena;Lecce
+Name a city in Japan;Tokyo;Kyoto;Osaka;Hiroshima;Nagasaki;Yokohama;Sapporo;Nagoya;Kobe;Fukuoka;Nara;Sendai;Okayama;Kanazawa
+Name a mountain range;Rockies/Rocky Mountains;Himalayas;Andes;Alps;Appalachians;Sierra Nevada;Urals;Cascades;Pyrenees;Atlas;Smoky Mountains;Carpathians;Caucasus;Ozarks;Tetons;Karakoram;Tian Shan
+Name a lake;Michigan;Superior;Erie;Huron;Ontario;Tahoe;Victoria;Baikal;Loch Ness;Great Salt Lake;Titicaca;Crater Lake;Como;Tanganyika;Malawi;Geneva;Champlain;Balaton
+Name a volcano;Vesuvius;Mount St Helens/St Helens;Etna;Krakatoa;Fuji;Kilauea;Mauna Loa;Pinatubo;Yellowstone;Rainier;Eyjafjallajokull;Tambora;Popocatepetl;Cotopaxi;Stromboli;Erebus
+Name a continent;Africa;Asia;Europe;North America;Antarctica;South America;Australia/Oceania
+Name a day of the week;Friday;Saturday;Monday;Sunday;Wednesday;Tuesday;Thursday
+Name one of the seven deadly sins;Greed;Lust;Envy;Gluttony;Wrath;Sloth;Pride
+Name one of Snow White's seven dwarfs;Dopey;Grumpy;Sleepy;Happy;Sneezy;Bashful;Doc
+Name a Teenage Mutant Ninja Turtle;Leonardo;Michelangelo;Raphael;Donatello
+Name a Friends main character;Ross;Rachel;Joey;Chandler;Monica;Phoebe
+Name a Hogwarts house;Gryffindor;Slytherin;Hufflepuff;Ravenclaw
+Name a Winnie the Pooh character;Pooh/Winnie;Tigger;Piglet;Eeyore;Christopher Robin;Rabbit;Owl;Kanga;Roo;Heffalump;Gopher;Lumpy
+Name a Looney Tunes character;Bugs Bunny/Bugs;Daffy Duck/Daffy;Tweety;Porky Pig/Porky;Road Runner;Taz;Sylvester;Wile E Coyote/Coyote;Elmer Fudd/Elmer;Yosemite Sam;Lola;Foghorn Leghorn;Marvin the Martian/Marvin;Speedy Gonzales;Pepe Le Pew;Granny;Gossamer
+Name a SpongeBob character;SpongeBob;Patrick;Squidward;Mr Krabs;Sandy;Plankton;Gary;Pearl;Mrs Puff;Larry;Karen;Mermaid Man;Flying Dutchman;Bubble Bass
+Name a Sesame Street character;Elmo;Big Bird;Cookie Monster;Oscar;Bert;Ernie;Count;Grover;Abby;Snuffleupagus/Snuffy;Zoe;Rosita;Telly;Julia
+Name a Mario series character;Mario;Luigi;Peach;Bowser;Yoshi;Toad;Donkey Kong;Wario;Daisy;Waluigi;Rosalina;Koopa;Goomba;Shy Guy;Boo;Birdo;Toadette;Kamek
+Name a Lord of the Rings character;Frodo;Gandalf;Gollum;Legolas;Aragorn;Sam;Bilbo;Gimli;Sauron;Saruman;Arwen;Boromir;Pippin;Merry;Galadriel;Elrond;Eowyn;Faramir;Theoden;Treebeard;Tom Bombadil
+Name a Disney animated movie;Lion King;Frozen;Aladdin;Cinderella;Little Mermaid;Beauty and the Beast;Moana;Mulan;Tangled;Encanto;Snow White;Bambi;Dumbo;Peter Pan;Zootopia;Pinocchio;Hercules;Tarzan;Lilo and Stitch;Fantasia;Aristocats;Robin Hood;Atlantis;Treasure Planet;Black Cauldron
+Name a Taylor Swift album;1989;Red;Fearless;Folklore;Midnights;Lover;Reputation;Speak Now;Evermore;The Tortured Poets Department;Life of a Showgirl;Taylor Swift
+Name a movie genre;Comedy;Horror;Action;Romance;Drama;Sci-fi/Science fiction;Thriller;Fantasy;Animation;Documentary;Western;Mystery;Musical;Crime;Adventure;War;Noir;Mockumentary
+Name a TV sitcom;Friends;The Office;Seinfeld;Big Bang Theory;Parks and Recreation;Modern Family;How I Met Your Mother;Brooklyn Nine-Nine;Fresh Prince;Full House;Cheers;Frasier;Community;Scrubs;30 Rock;I Love Lucy;Arrested Development;New Girl;Taxi;Newhart
+Name a famous detective;Sherlock Holmes/Sherlock;Batman;Nancy Drew;Hercule Poirot/Poirot;Scooby Doo;Columbo;Miss Marple/Marple;Benoit Blanc;Monk;Dick Tracy;Philip Marlowe/Marlowe;Hardy Boys;Sam Spade;Maigret;Father Brown;Dupin
+Name a famous female singer;Taylor Swift;Beyonce;Adele;Rihanna;Ariana Grande;Billie Eilish;Lady Gaga;Madonna;Whitney Houston;Mariah Carey;Dolly Parton;Olivia Rodrigo;Katy Perry;Aretha Franklin;Cher;Celine Dion;Shakira;Tina Turner;Sia;Bjork;Nina Simone;Enya
+Name a famous basketball player;Michael Jordan/Jordan;LeBron James/LeBron;Kobe Bryant/Kobe;Stephen Curry/Curry;Shaquille O'Neal/Shaq;Magic Johnson;Larry Bird;Kevin Durant/Durant;Giannis;Wilt Chamberlain;Kareem;Luka Doncic/Luka;Jokic;Tim Duncan;Dennis Rodman;Allen Iverson;Hakeem;Bill Russell;Pete Maravich
+Name an NFL team;Cowboys;Chiefs;Patriots;Eagles;Packers;49ers;Bears;Steelers;Giants;Broncos;Bills;Raiders;Dolphins;Seahawks;Ravens;Lions;Vikings;Saints;Jets;Rams;Texans;Bengals;Browns;Falcons;Chargers;Colts;Commanders;Buccaneers;Titans;Cardinals;Panthers;Jaguars
+Name an NBA team;Lakers;Bulls;Warriors;Celtics;Heat;Knicks;Spurs;Rockets;Mavericks;Nets;Cavaliers;76ers;Bucks;Suns;Raptors;Thunder;Nuggets;Clippers;Hawks;Jazz;Magic;Hornets;Pelicans;Timberwolves;Trail Blazers;Pistons;Pacers;Wizards;Kings;Grizzlies
+Name an MLB team;Yankees;Dodgers;Red Sox;Cubs;Astros;Braves;Mets;Cardinals;Giants;Phillies;White Sox;Rangers;Blue Jays;Padres;Mariners;Tigers;Orioles;Twins;Royals;Brewers;Reds;Rockies;Pirates;Marlins;Guardians;Angels;Athletics;Rays;Nationals;Diamondbacks
+Name a position in soccer;Goalkeeper/Goalie;Striker;Defender;Midfielder;Forward;Winger;Fullback;Center back;Sweeper;Wingback
+Name a swimming stroke;Freestyle/Front crawl;Backstroke;Butterfly;Breaststroke;Doggy paddle;Sidestroke
+Name a yoga pose;Downward dog;Tree;Child's pose;Warrior;Cobra;Plank;Lotus;Cat cow;Corpse/Savasana;Mountain;Triangle;Pigeon;Bridge;Crow
+Name a piece of gym equipment;Treadmill;Dumbbell;Barbell;Bench;Kettlebell;Elliptical;Bike;Squat rack;Rowing machine;Jump rope;Medicine ball;Resistance band;Pull up bar;Leg press;Foam roller;Sled
+Name a keyboard instrument;Piano;Organ;Keyboard;Synthesizer/Synth;Accordion;Harpsichord;Celesta;Clavichord;Melodica;Mellotron;Harmonium
+Name a percussion instrument;Drums;Tambourine;Triangle;Cymbals;Xylophone;Maracas;Bongos;Cowbell;Timpani;Gong;Marimba;Congas;Castanets;Vibraphone;Glockenspiel;Cajon;Djembe;Guiro
+Name a part of a car;Wheel;Engine;Tire;Door;Brake;Steering wheel;Windshield;Seat;Battery;Headlight;Bumper;Trunk;Transmission;Muffler;Radiator;Alternator;Axle;Carburetor;Camshaft;Differential
+Name a part of a flower;Petal;Stem;Leaf;Pollen;Stamen;Pistil;Root;Sepal;Stigma;Anther;Ovary;Style;Filament;Receptacle;Ovule
+Name a part of the eye;Pupil;Iris;Retina;Cornea;Lens;Eyelid;Sclera;Optic nerve;Eyelash;Macula;Vitreous;Choroid;Fovea
+Name a part of a computer;Keyboard;Mouse;Monitor/Screen;CPU/Processor;RAM/Memory;Hard drive;Motherboard;GPU/Graphics card;Fan;Power supply;SSD;Speaker;Webcam;USB port;Heat sink
+Name a tech company;Apple;Google;Microsoft;Amazon;Meta/Facebook;Samsung;Tesla;Sony;Intel;Nvidia;IBM;Netflix;Dell;HP;Oracle;Adobe;AMD;Cisco;Nintendo;Lenovo;Qualcomm
+Name a clothing brand;Nike;Adidas;Gucci;Zara;H&M;Levi's;Gap;Puma;Prada;Louis Vuitton;Old Navy;Under Armour;Shein;Uniqlo;Chanel;Ralph Lauren;Supreme;Champion;Patagonia;Carhartt
+Name a cereal;Cheerios;Frosted Flakes;Lucky Charms;Froot Loops;Cinnamon Toast Crunch;Corn Flakes;Rice Krispies;Cocoa Puffs;Trix;Cap'n Crunch;Fruity Pebbles;Raisin Bran;Honey Bunches of Oats;Reese's Puffs;Special K;Apple Jacks;Chex;Life;Kix;Grape Nuts
+Name a chip or salty snack;Doritos;Lay's;Pringles;Cheetos;Pretzels;Popcorn;Takis;Fritos;Ruffles;Tostitos;Sun Chips;Goldfish;Crackers;Funyuns;Cheez-It;Pork rinds;Bugles;Combos
+Name a sandwich;Grilled cheese;BLT;Peanut butter and jelly/PB&J;Club;Turkey;Ham and cheese;Reuben;Philly cheesesteak/Cheesesteak;Tuna;Sub;Cuban;Meatball;French dip;Banh mi;Panini;Sloppy joe;Po boy;Monte Cristo;Muffuletta
+Name a soup;Chicken noodle;Tomato;Clam chowder;French onion;Minestrone;Ramen;Pho;Miso;Chili;Broccoli cheddar;Potato;Gumbo;Gazpacho;Lentil;Wonton;Borscht;Tom yum;Bouillabaisse;Vichyssoise
+Name an Italian food;Pizza;Pasta;Lasagna;Gelato;Tiramisu;Risotto;Ravioli;Bruschetta;Gnocchi;Cannoli;Focaccia;Calzone;Prosciutto;Arancini;Carbonara;Caprese;Osso buco;Panna cotta;Polenta
+Name a Thanksgiving food;Turkey;Stuffing;Mashed potatoes;Cranberry sauce;Pumpkin pie;Gravy;Green bean casserole;Yams/Sweet potatoes;Corn;Rolls;Mac and cheese;Pecan pie;Ham;Cornbread;Apple pie;Brussels sprouts
+Name a Christmas thing;Tree;Santa;Presents/Gifts;Snow;Lights;Stocking;Reindeer;Ornament;Candy cane;Wreath;Elf;Mistletoe;Sleigh;Eggnog;Nativity;Tinsel;Nutcracker;Yule log
+Name one of Santa's reindeer;Rudolph;Dasher;Dancer;Prancer;Vixen;Comet;Cupid;Donner;Blitzen
+Name a baby animal term;Puppy;Kitten;Cub;Calf;Foal;Chick;Lamb;Piglet;Duckling;Joey;Fawn;Kid;Tadpole;Gosling;Cygnet;Kit;Owlet;Hoglet;Leveret;Puggle;Elver
+Name a collective noun for animals;Herd;Flock;Pack;School;Pride;Swarm;Colony;Murder;Gaggle;Pod;Litter;Troop;Parliament;Flamboyance;Crash;Conspiracy;Murmuration;Bloat;Dazzle
+Name a nocturnal animal;Owl;Bat;Raccoon;Wolf;Cat;Opossum;Hedgehog;Fox;Skunk;Coyote;Firefly;Moth;Badger;Sloth;Aye-aye;Kiwi;Tarsier;Sugar glider
+Name an Arctic or Antarctic animal;Polar bear;Penguin;Seal;Walrus;Arctic fox;Reindeer/Caribou;Whale;Snowy owl;Orca;Narwhal;Beluga;Arctic hare;Moose;Musk ox;Puffin;Lemming;Krill;Ptarmigan
+Name a rainforest animal;Monkey;Jaguar;Parrot;Sloth;Toucan;Snake;Frog;Tiger;Gorilla;Orangutan;Anaconda;Macaw;Tapir;Capybara;Piranha;Okapi;Kinkajou;Harpy eagle
+Name a rodent;Mouse;Rat;Squirrel;Hamster;Guinea pig;Beaver;Porcupine;Chipmunk;Gerbil;Capybara;Groundhog;Chinchilla;Prairie dog;Vole;Lemming;Marmot;Dormouse;Agouti;Nutria
+Name a spider or arachnid;Tarantula;Black widow;Scorpion;Daddy long legs;Brown recluse;Wolf spider;Tick;Jumping spider;Orb weaver;Mite;Huntsman;Funnel web;Peacock spider;Camel spider
+Name a phobia;Arachnophobia;Claustrophobia;Acrophobia;Agoraphobia;Trypophobia;Hydrophobia;Nyctophobia;Ophidiophobia;Xenophobia;Glossophobia;Aerophobia;Trypanophobia;Coulrophobia;Thalassophobia;Hippopotomonstrosesquippedaliophobia
+Name a state of matter;Solid;Liquid;Gas;Plasma;Bose-Einstein condensate
+Name a type of rock or mineral;Granite;Quartz;Limestone;Marble;Obsidian;Sandstone;Slate;Basalt;Pumice;Shale;Gneiss;Mica;Feldspar;Schist;Gypsum;Calcite;Pyrite;Gabbro
+Name a simple machine;Lever;Pulley;Wheel and axle/Wheel;Inclined plane/Ramp;Screw;Wedge
+Name a type of triangle;Equilateral;Isosceles;Right;Scalene;Acute;Obtuse;Equiangular
+Name a Roman numeral letter;X;V;I;L;C;M;D
+Name a NATO alphabet word;Alpha/Alfa;Bravo;Charlie;Delta;Echo;Foxtrot;Zulu;Tango;Golf;Hotel;India;Juliet;Kilo;Lima;Mike;November;Oscar;Papa;Quebec;Romeo;Sierra;Uniform;Victor;Whiskey;Xray;Yankee
+Name a type of boat;Sailboat;Canoe;Yacht;Kayak;Speedboat;Ferry;Pontoon;Rowboat;Submarine;Tugboat;Barge;Catamaran;Houseboat;Gondola;Schooner;Trawler;Dinghy;Junk;Trimaran
+Name a type of hat;Baseball cap;Beanie;Cowboy;Fedora;Top hat;Sombrero;Beret;Bucket;Sun hat;Fez;Visor;Bowler;Trilby;Newsboy;Panama;Turban;Ushanka;Tricorn;Cloche;Deerstalker
+Name a type of shoe;Sneaker;Boot;Sandal;Heel;Flip flop;Loafer;Slipper;Flats;Cleats;Crocs;Moccasin;Oxford;Wedge;Clog;Mule;Espadrille;Brogue;Derby
+Name a fabric;Cotton;Silk;Wool;Polyester;Denim;Leather;Linen;Nylon;Velvet;Satin;Flannel;Fleece;Spandex;Cashmere;Lace;Corduroy;Chiffon;Tweed;Rayon;Muslin;Gingham
+Name a room in a house;Kitchen;Bedroom;Bathroom;Living room;Dining room;Basement;Garage;Attic;Office;Laundry room;Den;Closet;Pantry;Foyer;Sunroom;Mudroom;Parlor;Conservatory;Scullery
+Name a Clue suspect or weapon;Colonel Mustard/Mustard;Candlestick;Professor Plum/Plum;Miss Scarlet/Scarlet;Knife/Dagger;Rope;Revolver;Lead pipe;Wrench;Mrs Peacock/Peacock;Mr Green/Green;Mrs White/White;Dr Orchid/Orchid
+Name a poker hand;Royal flush;Full house;Straight;Flush;Pair;Straight flush;Four of a kind;Three of a kind;Two pair;High card`.split('\n').map(l=>{const[q,...a]=l.split(';');return[q,a.map((n,i)=>n+' '+100/(i+1)**1.2).join(';')]})).map(([q,s])=>{const a=s.split(';').map(x=>{const i=x.lastIndexOf(' ');return{n:x.slice(0,i).split('/'),w:+x.slice(i+1)}}),t=a.reduce((m,x)=>m+x.w,0);a.forEach(x=>{x.p=x.w/t*100;x.k=x.n.map(norm)});return{q,a}});
+const near=(a,b)=>{if(a==b)return 1;if(Math.abs(a.length-b.length)>1||a.length<5)return 0;let i=0;while(a[i]==b[i])i++;return a.slice(i+1)==b.slice(i+1)||a.slice(i)==b.slice(i+1)||a.slice(i+1)==b.slice(i)};
+const find=(q,v)=>{v=norm(v);if(v)return q.a.find(x=>x.k.includes(v))||q.a.find(x=>x.k.some(k=>near(v,k)))};
+const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const ld=k=>{try{return localStorage.getItem(k)}catch(e){}},sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const show=id=>document.querySelectorAll('section').forEach(s=>s.hidden=s.id!=id);
+let S;
+const meter=()=>{$('#dp').textContent=(S.sc*10).toLocaleString()+' m';const k=S.sc/700;$('#v').style.transform=`translateY(${-330*k}px)`;$('#s').style.transform=`translateY(${125*k}px)`;$('#dim').style.opacity=S.sc/1300;};
+function start(daily){const d=new Date(),r=daily?rng(d.getFullYear()*10000+d.getMonth()*100+d.getDate()):Math.random,x=D.map((_,i)=>i);for(let i=x.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[x[i],x[j]]=[x[j],x[i]]}S={qs:x.slice(0,7).map(i=>D[i]),i:0,sc:0,log:[],daily};show('play');meter();ask()}
+function ask(){const i=$('#in');$('#n').textContent=`Dive ${S.i+1}/7`;$('#q').textContent=S.qs[S.i].q;i.value='';$('#ask').hidden=0;$('#rv').hidden=1;S.t0=Date.now();clearInterval(S.h);S.h=setInterval(tick,100);tick();i.focus()}
+function tick(){const l=Math.max(0,T-(Date.now()-S.t0)/1000),b=$('#bar');b.style.width=l/T*100+'%';b.style.background=l<5?'#ff5d7a':'';$('#tm').textContent=Math.ceil(l)+'s';l||submit()}
+function submit(){if($('#ask').hidden)return;clearInterval(S.h);const q=S.qs[S.i],v=$('#in').value.trim(),x=v&&find(q,v),t=x?tier(x.p):-1,r=TR[t]||['No catch','#8aa4b5',0,'⬛'],rv=$('#rv'),bd=$('#bd');S.sc+=r[2];S.log.push(r[3]);
+$('#ask').hidden=1;rv.hidden=0;rv.style.setProperty('--t',r[1]);bd.textContent=r[0];bd.className='bd'+(t>4?' top':'');$('#pt').textContent='+'+r[2];
+$('#ex').textContent=x?`“${x.n[0]}” was chosen by ${x.p<10?x.p.toFixed(1):Math.round(x.p)}% of divers.`:v?`“${v}” isn’t on my chart. 0 points.`:'Out of air! No answer given.';
+$('#dc').textContent='Deeper cuts: '+[...q.a].sort((a,b)=>a.p-b.p).filter(a=>a!=x).slice(0,3).map(a=>a.n[0]).join(', ');
+$('#nx').textContent=S.i<6?'Next dive →':'See result';$('#nx').focus({preventScroll:true});scrollTo({top:0,behavior:'smooth'});requestAnimationFrame(meter)}
+function end(){const d=S.sc*10,k=RT.filter(t=>d>=t).length-1,b=Math.max(+ld('kb')||0,d);sv('kb',b);show('end');
+$('#ed').textContent=d.toLocaleString()+' m';$('#rk').textContent=RK[k];$('#em').textContent=S.log.join('');
+S.txt=`Krillion ${S.daily?new Date().toLocaleDateString():'Unlimited'}\n${S.log.join('')}\n${d.toLocaleString()} m deep · ${RK[k]}`;$('#sh').textContent=S.txt;$('#bs').textContent='Deepest dive: '+b.toLocaleString()+' m';$('#cp').textContent='Copy result';}
+function home(){show('home');$('#dim').style.opacity=0;const b=+ld('kb');$('#best').textContent=b?'Deepest dive: '+b.toLocaleString()+' m':''}
+$('#d').onclick=()=>start(1);$('#u').onclick=$('#ag').onclick=()=>start(0);$('#hm').onclick=home;$('#go').onclick=submit;
+$('#in').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();submit()}};$('#nx').onclick=()=>++S.i<7?ask():end();
+$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(S.txt);$('#cp').textContent='Copied ✓'}catch(e){$('#cp').textContent='Press and hold the text to copy'}};
+$('#lg').innerHTML='<div class="m">Rarity tiers · points</div>'+TR.map(t=>`<span class="ch" style="--t:${t[1]}">${t[0]} · ${t[2]}</span>`).join('');
+home();
+</script></body></html>
