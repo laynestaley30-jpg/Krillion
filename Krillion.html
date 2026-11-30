@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Krillion — dive for the rare answer</title>
+<style>
+:root{--bg:#dff4ff;--bg2:#6fc3e6;--fg:#06324a;--mut:#3d6c85;--card:rgba(255,255,255,.7);--line:rgba(6,50,74,.2);--acc:#0a84c6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#04121f;--bg2:#0b4a73;--fg:#e8f7ff;--mut:#8fbad2;--card:rgba(8,36,60,.72);--line:rgba(130,220,255,.22);--acc:#3fd8ff}}
+:root[data-theme=dark]{--bg:#04121f;--bg2:#0b4a73;--fg:#e8f7ff;--mut:#8fbad2;--card:rgba(8,36,60,.72);--line:rgba(130,220,255,.22);--acc:#3fd8ff}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100%;font:16px/1.45 ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif;color:var(--fg);background:linear-gradient(var(--bg),var(--bg2)) fixed}
+main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:16px}
+section{display:grid;gap:14px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 40px rgba(0,30,60,.25)}
+.ct{text-align:center}
+h1{font-size:3.2rem;margin:0;letter-spacing:-1.5px;background:linear-gradient(90deg,var(--acc),#7dffc4);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px var(--acc))}
+h2{font-size:1.6rem;line-height:1.2;margin:6px 0 14px}
+p{margin:8px 0}
+.m{color:var(--mut);font-size:.9rem}
+.b{font:inherit;font-weight:800;border:0;border-radius:14px;padding:13px 22px;margin:4px;color:#032033;background:linear-gradient(135deg,#7dffc4,var(--acc));cursor:pointer;box-shadow:0 0 22px rgba(63,216,255,.4);transition:transform .15s}
+.b:active{transform:scale(.95)}
+.g{background:transparent;color:var(--fg);border:1px solid var(--line);box-shadow:none}
+.row{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.rail,.tb{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:10px 0}
+.rail i,.tb i{display:block;height:100%;width:0;background:var(--acc);box-shadow:0 0 12px var(--acc);transition:width .9s}
+.tb i{transition:none}
+#ask{display:flex;gap:8px}
+input{flex:1;min-width:0;font:inherit;font-size:18px;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--fg);outline:0}
+input:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(63,216,255,.3)}
+#ask .b{margin:0}
+#rv{animation:pop .35s}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.bd{display:inline-block;padding:6px 14px;border-radius:99px;font-weight:800;color:#06222f;background:var(--t);box-shadow:0 0 26px var(--t)}
+.top{background:linear-gradient(90deg,#ffb347,#ff6b88,#b18cff,#38d6ff,#ffb347);background-size:300%;animation:sh 3s linear infinite}
+@keyframes sh{to{background-position:300%}}
+.pt{font-size:3.2rem;font-weight:900;line-height:1.1;color:var(--t);text-shadow:0 0 24px var(--t)}
+.ch{display:inline-block;margin:3px;padding:4px 10px;border-radius:99px;font-size:.8rem;font-weight:700;color:#06222f;background:var(--t)}
+.big{font-size:3.4rem;font-weight:900;color:var(--acc);text-shadow:0 0 28px var(--acc)}
+.em{font-size:1.6rem;letter-spacing:4px}
+pre{white-space:pre-wrap;font:inherit;background:var(--line);border-radius:12px;padding:10px;user-select:all}
+#bb,#dim{position:fixed;inset:0;pointer-events:none;z-index:0}
+#bb{overflow:hidden}
+#bb i{position:absolute;bottom:-20px;width:var(--s);height:var(--s);border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.12);animation:up linear infinite}
+@keyframes up{to{transform:translateY(-110vh)}}
+#dim{background:#000;opacity:0;transition:opacity 1.2s}
+@media(prefers-reduced-motion:reduce){#bb i,.top{animation:none}}
+</style></head><body>
+<div id="bb"></div><div id="dim"></div>
+<main>
+<section id="home">
+ <div class="c ct"><div style="font-size:2.4rem">🦐</div><h1>Krillion</h1>
+  <p class="m">The rarer your right answer, the deeper you dive.</p>
+  <p>7 prompts, 20 seconds each. Every right answer scores, but obvious ones barely count. Find the one-in-a-krillion catch to reach <b>7,000 m</b>.</p>
+  <button class="b" id="d">Daily Dive</button><button class="b g" id="u">Unlimited</button>
+  <p class="m" id="best"></p></div>
+ <div class="c ct" id="lg"></div>
+</section>
+<section id="play" hidden>
+ <div class="c"><div class="row"><span id="n"></span><b id="dp"></b><span id="tm"></span></div><div class="rail"><i id="fill"></i></div></div>
+ <div class="c"><h2 id="q"></h2><div class="tb"><i id="bar"></i></div>
+  <div id="ask"><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer…"><button class="b" id="go">Dive</button></div>
+  <div id="rv" hidden class="ct"><span class="bd" id="bd"></span><div class="pt" id="pt"></div><p id="ex"></p><p class="m" id="dc"></p><button class="b" id="nx"></button></div></div>
+</section>
+<section id="end" hidden>
+ <div class="c ct"><div class="m">You reached</div><div class="big" id="ed"></div><h2 id="rk"></h2><div class="em" id="em"></div><pre id="sh"></pre><p class="m" id="bs"></p>
+  <button class="b" id="cp"></button><button class="b g" id="ag">Dive again</button><button class="b g" id="hm">Home</button></div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s),T=20;
+const TR=[['Sunlit','#f5c84b',5,'🟨'],['Twilight','#34d399',15,'🟩'],['Midnight','#4aa8ff',30,'🟦'],['Abyss','#b18cff',50,'🟪'],['Trench','#ff6b88',75,'🟥'],['One in a Krillion','#ffb347',100,'🌟']];
+const RK=['Surface Drifter','Plankton','Krill Scout','Deep Diver','Abyss Walker','Trench Legend'],RT=[0,1000,2000,3500,5000,6500];
+const tier=p=>p>=25?0:p>=12?1:p>=6?2:p>=2.5?3:p>=1?4:5;
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,'').split(' ').filter(w=>w&&!/^(the|a|an|of|ocean|sea)$/.test(w)).join('').replace(/s$/,'');
+const D=[
+["Name a country in South America","Brazil 38;Argentina 25;Peru 8;Chile 8;Colombia 7;Venezuela 4;Ecuador 3;Bolivia 2.5;Uruguay 1.8;Paraguay 1.2;Guyana 0.5;Suriname 0.3"],
+["Name a moon in our solar system","Moon/Luna 30;Titan 17;Europa 14;Io 9;Ganymede 8;Callisto 6;Phobos 4;Triton 3.5;Enceladus 3;Deimos 1.5;Charon 1.2;Mimas 0.5;Miranda 0.4;Oberon 0.3;Titania 0.3;Iapetus 0.3;Rhea 0.3;Dione 0.2"],
+["Name a Greek god or goddess","Zeus 22;Athena 14;Poseidon 12;Apollo 12;Aphrodite 8;Hades 8;Ares 4;Hermes 4;Artemis 4;Hera 3;Demeter 1.8;Dionysus 1.6;Hephaestus 1.2;Persephone 0.8;Hestia 0.5;Pan 0.4;Nike 0.4;Eris 0.3;Hecate 0.2;Nemesis 0.2"],
+["Name an element that’s a gas at room temperature","Oxygen 25;Hydrogen 24;Nitrogen 18;Helium 12;Neon 6;Argon 5;Chlorine 4;Fluorine 2.5;Krypton 1.5;Xenon 1.2;Radon 0.5"],
+["Name a pasta shape","Spaghetti 26;Penne 16;Macaroni/Elbow 8;Fettuccine 7;Fusilli 7;Rigatoni 6;Linguine 5;Farfalle/Bowtie 5;Lasagna/Lasagne 4;Tagliatelle 3;Ravioli 3;Tortellini 2.5;Orzo 1.5;Ziti 1.2;Conchiglie/Shells 1.2;Orecchiette 1;Rotini 1;Pappardelle 0.9;Capellini/Angel hair 0.8;Bucatini 0.7;Cannelloni 0.6;Cavatappi 0.5"],
+["Name a bone in the human body","Femur 20;Skull/Cranium 15;Tibia 9;Humerus 8;Rib 8;Pelvis/Hip 6;Spine/Vertebra 6;Clavicle/Collarbone 5;Scapula/Shoulder blade 3.5;Radius 3;Ulna 3;Fibula 2.5;Sternum/Breastbone 2;Patella/Kneecap 2.2;Mandible/Jawbone 1.5;Coccyx/Tailbone 1.2;Sacrum 1;Talus 0.4;Stapes 0.3;Hyoid 0.2"],
+["Name a type of cloud","Cumulus 28;Cirrus 20;Stratus 16;Cumulonimbus 12;Nimbus 6;Nimbostratus 3;Altocumulus 3;Stratocumulus 2.5;Altostratus 1.8;Cirrostratus 1.2;Cirrocumulus 1;Lenticular 0.7;Contrail 0.5;Mammatus 0.4;Anvil 0.3;Noctilucent 0.2"],
+["Name a deep-sea creature","Anglerfish/Angler fish 28;Giant squid/Squid 15;Octopus 6;Colossal squid 4;Goblin shark 4;Jellyfish 4;Vampire squid 3.5;Viperfish 3;Gulper eel 2.5;Dumbo octopus 2;Sperm whale 2;Fangtooth 1.5;Oarfish 1.5;Frilled shark 1.2;Barreleye 1;Hatchetfish 0.8;Lanternfish 0.8;Tube worm 0.7;Yeti crab 0.6"],
+["Name a Shakespeare play","Hamlet 27;Romeo and Juliet/Romeo 24;Macbeth 18;Othello 6;King Lear/Lear 6;A Midsummer Night’s Dream/Midsummer 5;The Tempest 5;Julius Caesar 3.5;Twelfth Night 2.5;Much Ado About Nothing/Much Ado 2.5;The Merchant of Venice/Merchant of Venice 2;As You Like It 1.5;Richard III 1.2;Henry V 1;Coriolanus 0.4;Titus Andronicus 0.4;Cymbeline 0.2;Pericles 0.1;Timon of Athens 0.1"],
+["Name a capital city starting with B","Berlin 20;Bangkok 14;Beijing 14;Brussels 8;Bogota 6;Buenos Aires 6;Brasilia 5;Budapest 5;Bucharest 4;Baghdad 3;Bern/Berne 3;Belgrade 2.5;Beirut 2.5;Bratislava 1.5;Baku 1.2;Bamako 0.5;Banjul 0.3;Bishkek 0.3;Brazzaville 0.3;Bridgetown 0.2;Belmopan 0.15;Bujumbura 0.15"],
+["Name a dinosaur","Tyrannosaurus rex/Tyrannosaurus/T. rex/Trex 30;Triceratops 17;Velociraptor/Raptor 14;Stegosaurus 9;Brachiosaurus 5;Diplodocus 4;Spinosaurus 3.5;Ankylosaurus 3;Allosaurus 2.5;Apatosaurus/Brontosaurus 2;Iguanodon 1;Dilophosaurus 1;Parasaurolophus 1;Gallimimus 0.6;Pachycephalosaurus 0.5;Carnotaurus 0.5;Compsognathus 0.4;Utahraptor 0.3;Microraptor 0.3;Therizinosaurus 0.2"],
+["Name an ocean or sea","Pacific Ocean 22;Atlantic Ocean 20;Mediterranean Sea 10;Indian Ocean 10;Caribbean Sea 6;Arctic Ocean 6;Red Sea 4;Black Sea 4;Dead Sea 3;North Sea 3;Southern Ocean 2.5;Baltic Sea 2.5;Arabian Sea 1.5;Aegean Sea 1.5;Adriatic Sea 1;Coral Sea 1;Bering Sea 1;Sargasso Sea 0.8;Caspian Sea 0.7;Sea of Japan 0.6;Yellow Sea 0.5;Barents Sea 0.4;Tasman Sea 0.4;Weddell Sea 0.3;Ross Sea 0.2"]
+].map(([q,s])=>{const a=s.split(';').map(x=>{const i=x.lastIndexOf(' ');return{n:x.slice(0,i).split('/'),w:+x.slice(i+1)}}),t=a.reduce((m,x)=>m+x.w,0);a.forEach(x=>{x.p=x.w/t*100;x.k=x.n.map(norm)});return{q,a}});
+const near=(a,b)=>{if(a==b)return 1;if(Math.abs(a.length-b.length)>1||a.length<5)return 0;let i=0;while(a[i]==b[i])i++;return a.slice(i+1)==b.slice(i+1)||a.slice(i)==b.slice(i+1)||a.slice(i+1)==b.slice(i)};
+const find=(q,v)=>{v=norm(v);if(v)return q.a.find(x=>x.k.includes(v))||q.a.find(x=>x.k.some(k=>near(v,k)))};
+const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const ld=k=>{try{return localStorage.getItem(k)}catch(e){}},sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const show=id=>document.querySelectorAll('section').forEach(s=>s.hidden=s.id!=id);
+let S;
+const meter=()=>{$('#dp').textContent=(S.sc*10).toLocaleString()+' m';$('#fill').style.width=S.sc/7+'%';$('#dim').style.opacity=S.sc/1300};
+function start(daily){const d=new Date(),r=daily?rng(d.getFullYear()*10000+d.getMonth()*100+d.getDate()):Math.random,x=D.map((_,i)=>i);for(let i=x.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[x[i],x[j]]=[x[j],x[i]]}S={qs:x.slice(0,7).map(i=>D[i]),i:0,sc:0,log:[],daily};show('play');meter();ask()}
+function ask(){const i=$('#in');$('#n').textContent=`Dive ${S.i+1}/7`;$('#q').textContent=S.qs[S.i].q;i.value='';$('#ask').hidden=0;$('#rv').hidden=1;S.t0=Date.now();clearInterval(S.h);S.h=setInterval(tick,100);tick();i.focus()}
+function tick(){const l=Math.max(0,T-(Date.now()-S.t0)/1000),b=$('#bar');b.style.width=l/T*100+'%';b.style.background=l<5?'#ff5d7a':'';$('#tm').textContent=Math.ceil(l)+'s';l||submit()}
+function submit(){if($('#ask').hidden)return;clearInterval(S.h);const q=S.qs[S.i],v=$('#in').value.trim(),x=v&&find(q,v),t=x?tier(x.p):-1,r=TR[t]||['No catch','#8aa4b5',0,'⬛'],rv=$('#rv'),bd=$('#bd');S.sc+=r[2];S.log.push(r[3]);
+$('#ask').hidden=1;rv.hidden=0;rv.style.setProperty('--t',r[1]);bd.textContent=r[0];bd.className='bd'+(t>4?' top':'');$('#pt').textContent='+'+r[2];
+$('#ex').textContent=x?`“${x.n[0]}” was chosen by ${x.p<10?x.p.toFixed(1):Math.round(x.p)}% of divers.`:v?`“${v}” isn’t on my chart. 0 points.`:'Out of air! No answer given.';
+$('#dc').textContent='Deeper cuts: '+[...q.a].sort((a,b)=>a.p-b.p).filter(a=>a!=x).slice(0,3).map(a=>a.n[0]).join(', ');
+$('#nx').textContent=S.i<6?'Next dive →':'See result';meter();$('#nx').focus()}
+function end(){const d=S.sc*10,k=RT.filter(t=>d>=t).length-1,b=Math.max(+ld('kb')||0,d);sv('kb',b);show('end');
+$('#ed').textContent=d.toLocaleString()+' m';$('#rk').textContent=RK[k];$('#em').textContent=S.log.join('');
+S.txt=`Krillion ${S.daily?new Date().toLocaleDateString():'Unlimited'}\n${S.log.join('')}\n${d.toLocaleString()} m deep · ${RK[k]}`;$('#sh').textContent=S.txt;$('#bs').textContent='Deepest dive: '+b.toLocaleString()+' m';$('#cp').textContent='Copy result'}
+function home(){show('home');$('#dim').style.opacity=0;const b=+ld('kb');$('#best').textContent=b?'Deepest dive: '+b.toLocaleString()+' m':''}
+$('#d').onclick=()=>start(1);$('#u').onclick=$('#ag').onclick=()=>start(0);$('#hm').onclick=home;$('#go').onclick=submit;
+$('#in').onkeydown=e=>e.key=='Enter'&&submit();$('#nx').onclick=()=>++S.i<7?ask():end();
+$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(S.txt);$('#cp').textContent='Copied ✓'}catch(e){$('#cp').textContent='Press and hold the text to copy'}};
+$('#lg').innerHTML='<div class="m">Rarity tiers · points</div>'+TR.map(t=>`<span class="ch" style="--t:${t[1]}">${t[0]} · ${t[2]}</span>`).join('');
+for(let i=0;i<14;i++){const b=document.createElement('i');b.style.cssText=`left:${Math.random()*100}%;--s:${4+Math.random()*12}px;animation-duration:${9+Math.random()*12}s;animation-delay:-${Math.random()*20}s`;$('#bb').append(b)}
+home();
+</script></body></html>
